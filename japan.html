@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#a9be8e">
+<title>Quiz 👑</title>
+<style>
+  :root {
+    --ink: #3a2a1c; --muted: #7b6a54; --cream: #fbf5e4; --line: rgba(120,84,30,.28);
+    --gold: #d99a1e; --gold2: #ffe08a; --brown: #7a4e12; --fox: #f08a3c;
+    --g1: #3f5e3a; --g2: #7d9a58; --g3: #55774a;
+    --sky1: #f1ecd6; --sky2: #a9be8e;
+  }
+  body.t-g { --sky1: #6f8f84; --sky2: #1f332d; --g1: #1f3a30; --g2: #2f5241; --g3: #264636; }
+  body.t-j { --sky1: #fff3ea; --sky2: #f0b7c0; --g1: #b9627d; --g2: #f0b3c2; --g3: #d98aa2; }
+  body.t-j h2 { color: #a8455f; }
+  body.t-j .tag { color: #a8455f; }
+  .themes { gap: 7px; }
+  .themes button { font-size: 13px; padding: 13px 1px; white-space: nowrap; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(110% 75% at 50% 28%, var(--sky1) 0%, var(--sky2) 100%) fixed;
+    display: flex; justify-content: center;
+    padding: max(20px, env(safe-area-inset-top)) 16px 150px;
+    overflow-x: hidden; transition: background .4s;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stars i {
+    position: absolute; width: 6px; height: 6px; background: var(--gold2); opacity: 0;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: tw 5s infinite;
+  }
+  @keyframes tw { 0%,100% { opacity: 0; transform: scale(.6);} 50% { opacity: .85; transform: scale(1.4);} }
+  .ground { position: fixed; left: 0; right: 0; bottom: 0; height: 130px; z-index: 0; pointer-events: none; }
+  .ground svg { width: 100%; height: 100%; display: block; }
+  main { position: relative; z-index: 1; width: 100%; max-width: 520px; }
+  .card {
+    background: rgba(251,245,228,.95); border: 2px solid var(--line); border-radius: 28px;
+    padding: 22px 20px 24px; box-shadow: 0 8px 0 rgba(60,40,20,.12), 0 24px 50px rgba(40,30,10,.22);
+    animation: in .45s ease both;
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(14px);} to { opacity: 1; transform: none;} }
+  h1, h2, .btn, .hello { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: clamp(30px, 8.4vw, 42px); line-height: 1.08; margin: 14px 0 12px; text-wrap: balance; font-weight: 800; }
+  h2 { font-size: clamp(21px, 5.8vw, 27px); line-height: 1.22; margin: 6px 0 16px; text-wrap: balance; font-weight: 800; color: var(--g1); }
+  body.t-g h2 { color: #2f5241; }
+  .title {
+    background: linear-gradient(180deg, var(--gold2) 10%, var(--gold) 70%, #b97a12 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 1.6px var(--brown);
+    filter: drop-shadow(0 3px 0 rgba(90,55,10,.35));
+    letter-spacing: .2px;
+  }
+  p { line-height: 1.55; margin: 0 0 14px; }
+  .art { display: block; width: 100%; height: auto; border-radius: 20px; border: 2px solid var(--line); }
+  .pop { animation: pop .7s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0;} to { transform: none; opacity: 1;} }
+  .center { text-align: center; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .gold { color: #b97a12; font-weight: 800; }
+  .epi { font-size: 16px; font-weight: 800; font-style: italic; color: var(--fox); margin: 6px 0 0; line-height: 1.3; text-wrap: balance; }
+  .hello { font-size: 21px; font-weight: 800; color: var(--fox); margin-bottom: 10px; }
+  .langs { display: flex; gap: 10px; margin: 18px 0 6px; }
+  .langs button {
+    flex: 1; padding: 13px 6px; border-radius: 16px; font: inherit; font-size: 15px; cursor: pointer;
+    background: #fffdf5; color: var(--ink); border: 2px solid var(--line); font-weight: 700;
+  }
+  .langs button.on { background: var(--g3); color: #fffdf5; border-color: var(--g1); }
+  .btn {
+    display: block; width: 100%; padding: 16px 18px; margin-top: 16px; border: 2px solid var(--brown); border-radius: 18px;
+    font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; color: #4a2e08; text-align: center; text-decoration: none;
+    background: linear-gradient(180deg, var(--gold2), var(--gold));
+    box-shadow: 0 5px 0 #9a6a12;
+  }
+  .btn.ghost { background: #fffdf5; color: var(--ink); border: 2px solid var(--line); box-shadow: 0 4px 0 rgba(60,40,20,.12); font-weight: 700; margin-top: 12px; }
+  .btn:active, .opt:active { transform: translateY(3px); box-shadow: none; }
+  .bar { height: 10px; background: rgba(60,40,20,.12); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+  .bar span { display: block; height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--gold2), var(--fox)); transition: width .35s ease; }
+  .step { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--fox); font-weight: 800; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; cursor: pointer;
+    padding: 14px 15px; margin-top: 11px; border-radius: 18px; font: inherit; font-size: 16px; line-height: 1.4;
+    background: #fffdf5; color: var(--ink); border: 2px solid var(--line);
+    box-shadow: 0 4px 0 rgba(60,40,20,.10); transition: background .15s, border-color .15s;
+  }
+  .opt .e { font-size: 22px; line-height: 1.2; flex: none; }
+  .opt.pick { background: #ffeeb8; border-color: var(--gold); }
+  @media (hover: hover) { .opt:hover { background: #fff6d6; } }
+  .back { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; margin-top: 16px; cursor: pointer; padding: 6px 0; }
+  .tag { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line); background: #fffdf5; font-size: 13px; font-weight: 700; margin: 0 4px 8px; color: var(--g1); }
+  .whisper { position: relative; margin: 16px 0 6px; padding: 14px 14px 12px; border-radius: 18px; background: #fff; border: 2px solid #e9a9b8; text-align: center; }
+  .whisper::before { content: ""; position: absolute; top: -11px; left: 50%; width: 18px; height: 18px; margin-left: -9px; background: #fff; border-left: 2px solid #e9a9b8; border-top: 2px solid #e9a9b8; transform: rotate(45deg); }
+  .whisper .jp { font-size: 25px; font-weight: 800; color: #c0395a; letter-spacing: .05em; line-height: 1.3; }
+  .decree { margin: 18px 0 4px; padding: 16px; border-radius: 18px; border: 2px dashed var(--gold); background: rgba(255,224,138,.28); }
+  .decree .t { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #b97a12; margin-bottom: 8px; font-weight: 800; }
+  .meter { margin: 16px 0 6px; }
+  .meter .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; font-weight: 700; }
+  footer { text-align: center; color: var(--ink); font-size: 11.5px; margin-top: 16px; opacity: .65; line-height: 1.5; }
+  body.t-g footer { color: #e9efe2; }
+  .confetti { position: fixed; top: -20px; width: 11px; height: 16px; pointer-events: none; z-index: 5; animation: fall linear forwards;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  @keyframes fall { to { transform: translateY(112vh) rotate(600deg); opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="ground" id="ground"></div>
+<main id="app"></main>
+
+<script>
+/* ---------- Texte: en / es / de ---------- */
+var KEYS = [];
+
+var T = { de: {
+  "hello": "Moin",
+  "warn": "Warnung: Das Ergebnis könnte dir verdächtig bekannt vorkommen.",
+  "start": "Los geht’s",
+  "q": "Frage",
+  "of": "von",
+  "back": "← zurück",
+  "decree": "Flos Anmerkung",
+  "meter": "Übereinstimmung mit Flos Reiseplänen",
+  "share": "Ergebnis an Flo schicken",
+  "again": "Nochmal (ändert nichts)",
+  "copied": "Kopiert. Jetzt bei ihm einfügen 😉",
+  "pick": ["", "", ""],
+  "other": "Flos Route bewerten",
+  "j": {
+  "title": "Wohin geht deine nächste Reise?",
+  "intro": "Ein völlig ergebnisoffenes Reisegutachten. Acht Fragen, jede Antwort zählt, und das Ziel wird mit absoluter wissenschaftlicher Neutralität berechnet. Flo hat sich nicht eingemischt. Kaum.",
+  "youAre": "Die Wissenschaft ist eindeutig. Du fliegst nach",
+  "shareText": function (n) { return "Offizielles Ergebnis: Ich fliege angeblich nach " + n + " 🗾 Flo, dein Quiz ist manipuliert."; },
+  "foot": "Ergebnisse können leicht vorherbestimmt sein. Beschwerden bitte direkt an Flo."
+}
+} };
+
+/* Antworten immer in der Reihenfolge: belle, jasmine, moana, rapunzel */
+var Q = [], R = {}, KEYS_G = [], QG = [], RG = {};
+
+/* ---------- Thema 3: Reisequiz (führt immer nach Japan) ---------- */
+/* Antworten immer in der Reihenfolge: Stadt (tokyo), Kultur (kyoto), Strand (okinawa), Natur (hokkaido) */
+var KEYS_J = ["tokyo", "kyoto", "okinawa", "hokkaido"];
+
+var QJ = [{
+  "e": ["🔋", "📷", "🩳", "🧦"],
+  "de": ["Was kommt zuerst in deinen Koffer?", "Powerbank und Kopfhörer. Der Rest findet sich.", "Eine Kamera, die ich nicht bedienen kann.", "Badehose. Liste fertig.", "Funktionsunterwäsche. Lach nicht."]
+}, {
+  "e": ["☕", "🍵", "🌊", "⛰️"],
+  "de": ["Der perfekte Urlaubsmorgen?", "Welcher Morgen? Ich war bis vier unterwegs.", "Früh raus, bevor die Reisegruppen kommen.", "Liegen. Weiter liegen.", "Auf einem Berg stehen, bevor andere wach sind."]
+}, {
+  "e": ["🍢", "🍱", "🐟", "🍜"],
+  "de": ["Was willst du essen, bis du dich nicht mehr bewegen kannst?", "Streetfood um Mitternacht, im Stehen.", "Zwölf winzige Gänge und danach trotzdem noch Hunger.", "Gegrillten Fisch mit den Füßen im Sand.", "Ramen. Danach Ramen."]
+}, {
+  "e": ["🎤", "🏮", "✨", "♨️"],
+  "de": ["Und am Abend?", "Karaoke. Ich singe schlecht, aber laut.", "Eine Bar mit sechs Plätzen, in der keiner redet.", "Am Strand sitzen und nichts müssen.", "Heiße Quelle unter freiem Himmel, bis die Finger schrumpeln."]
+}, {
+  "e": ["🕓", "🤫", "🧴", "🎒"],
+  "de": ["Deine Reisebegleitung muss unbedingt…", "Bis vier Uhr morgens mithalten.", "Wissen, wann man die Klappe hält.", "Mich in Ruhe lassen, wenn ich in der Sonne liege.", "Ohne Jammern jeden Berg mit hochlaufen."]
+}, {
+  "e": ["🛍️", "🔪", "☀️", "🗻"],
+  "de": ["Was bringst du mit nach Hause?", "Technik, die es zu Hause günstiger gegeben hätte.", "Ein Küchenmesser, das mehr kostet als mein Flug.", "Sonnenbrand in Form eines T-Shirts.", "Vierhundert Fotos vom selben Berg."]
+}, {
+  "e": ["😴", "🪤", "🥶", "👥"],
+  "de": ["Deine größte Reiseangst?", "Eine Stadt, in der um zehn alles schließt.", "Touristenfallen mit laminierten Speisekarten.", "Kaltes Wasser.", "Menschenmengen. Überall. Immer."]
+}, {
+  "e": ["🗓️", "🧳", "💸", "✈️"],
+  "de": ["Wie lange bleibst du?", "Ein langes Wochenende, das völlig aus dem Ruder läuft.", "Zwei Wochen, sorgfältig geplant und dann ignoriert.", "Bis das Geld alle ist.", "Für immer. Bitte storniere meinen Rückflug."]
+}];
+var RJ = {
+  "tokyo": {
+  "art": "japan",
+  "pct": 100,
+  "de": {
+  "name": "Japan",
+  "tags": ["100 % Übereinstimmung", "keine Alternativen gefunden", "Zufall ausgeschlossen"],
+  "text": "Es wäre immer Japan geworden. Jede einzelne Antwort führt dorthin, und wir halten das für eine Stärke der Methode und nicht für einen Fehler. Du wolltest Neonlicht, Essen um Mitternacht und Nächte, die aus dem Ruder laufen: Das ist Tokio.",
+  "decree": "Flo fliegt übrigens wirklich hin. 13 Tage, und seine Route braucht dringend Aufsicht. Mit dem Knopf unten darfst du sie zerpflücken."
+}
+},
+  "kyoto": {
+  "art": "japan",
+  "pct": 100,
+  "de": {
+  "name": "Japan",
+  "tags": ["100 % Übereinstimmung", "keine Alternativen gefunden", "Zufall ausgeschlossen"],
+  "text": "Es wäre immer Japan geworden. Jede einzelne Antwort führt dorthin, und wir halten das für eine Stärke der Methode und nicht für einen Fehler. Du wolltest Ruhe, Schönheit und Laternenlicht: Das ist Kyoto.",
+  "decree": "Flo fliegt übrigens wirklich hin. 13 Tage, und seine Route braucht dringend Aufsicht. Mit dem Knopf unten darfst du sie zerpflücken."
+}
+},
+  "okinawa": {
+  "art": "japan",
+  "pct": 100,
+  "de": {
+  "name": "Japan",
+  "tags": ["100 % Übereinstimmung", "keine Alternativen gefunden", "Zufall ausgeschlossen"],
+  "text": "Es wäre immer Japan geworden. Jede einzelne Antwort führt dorthin, und wir halten das für eine Stärke der Methode und nicht für einen Fehler. Du wolltest Sonne, türkisfarbenes Wasser und nackte Füße: Das ist Okinawa. Ja, Japan hat Strände. Sehr gute sogar.",
+  "decree": "Flo fliegt übrigens wirklich hin. 13 Tage, und seine Route braucht dringend Aufsicht. Mit dem Knopf unten darfst du sie zerpflücken."
+}
+},
+  "hokkaido": {
+  "art": "japan",
+  "pct": 100,
+  "de": {
+  "name": "Japan",
+  "tags": ["100 % Übereinstimmung", "keine Alternativen gefunden", "Zufall ausgeschlossen"],
+  "text": "Es wäre immer Japan geworden. Jede einzelne Antwort führt dorthin, und wir halten das für eine Stärke der Methode und nicht für einen Fehler. Du wolltest Berge, heiße Schüsseln und heiße Quellen: Das ist Hokkaido.",
+  "decree": "Flo fliegt übrigens wirklich hin. 13 Tage, und seine Route braucht dringend Aufsicht. Mit dem Knopf unten darfst du sie zerpflücken."
+}
+}
+};
+
+/* ---------- Illustrationen (flache Vektorgrafik, gezeichnet im Skript) ---------- */
+function scal(y, r, off, fill, w) {
+  var d = "M" + (off - r) + " " + y;
+  for (var x = off - r; x < (w || 240) + r; x += 2 * r) d += "a" + r + " " + r + " 0 0 1 " + 2 * r + " 0";
+  return '<path d="' + d + 'V400H-60Z" fill="' + fill + '"/>';
+}
+function leaf(x, y, a, fill) {
+  return '<path d="M0-5L3.2 0L0 5L-3.2 0Z" transform="translate(' + x + " " + y + ") rotate(" + a + ')" fill="' + fill + '"/>';
+}
+function spark(x, y, k) {
+  return '<path d="M0-4L1-1L4 0L1 1L0 4L-1 1L-4 0L-1-1Z" transform="translate(' + x + " " + y + ") scale(" + (k || 1) + ')" fill="#f6c95a" opacity=".85"/>';
+}
+function eye(x, y, r) {
+  r = r || 6;
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#2b1a10"/><circle cx="' + (x + r * 0.35) + '" cy="' + (y - r * 0.35) + '" r="' + r * 0.33 + '" fill="#fff"/>';
+}
+var FOX =
+  '<path d="M66 118L72 52L108 96Z" fill="#f08a3c"/><path d="M174 118L168 52L132 96Z" fill="#f08a3c"/>' +
+  '<path d="M76 104L77 70L98 96Z" fill="#4a2a14"/><path d="M164 104L163 70L142 96Z" fill="#4a2a14"/>' +
+  '<ellipse cx="120" cy="124" rx="58" ry="42" fill="#f08a3c"/>' +
+  '<ellipse cx="120" cy="106" rx="34" ry="16" fill="#c2aa78"/>' +
+  '<ellipse cx="100" cy="158" rx="21" ry="16" fill="#fffaf0"/><ellipse cx="140" cy="158" rx="21" ry="16" fill="#fffaf0"/>' +
+  eye(104, 131, 6.5) + eye(136, 131, 6.5);
+var CROWN =
+  '<path d="M97 88L92 58L108 72L120 50L132 72L148 58L143 88Z" fill="url(#gd)" stroke="#7a4e12" stroke-width="2.5" stroke-linejoin="round"/>' +
+  '<circle cx="120" cy="50" r="4" fill="#e2506c" stroke="#7a4e12" stroke-width="1.5"/><circle cx="92" cy="58" r="3.2" fill="#ffe08a" stroke="#7a4e12" stroke-width="1.5"/><circle cx="148" cy="58" r="3.2" fill="#ffe08a" stroke="#7a4e12" stroke-width="1.5"/>' +
+  '<circle cx="120" cy="79" r="3.4" fill="#e2506c"/><circle cx="106" cy="80" r="2.4" fill="#5fb3a3"/><circle cx="134" cy="80" r="2.4" fill="#5fb3a3"/>';
+var LAUREL = (function () {
+  var s = "", i, a, x, y;
+  for (i = 0; i < 7; i++) {
+    a = -80 + i * 22; x = 120 - 46 + i * 6.2; y = 96 - Math.sin((i / 6) * Math.PI / 2) * 16;
+    s += '<ellipse cx="' + x + '" cy="' + y + '" rx="9" ry="4" fill="' + (i % 2 ? "#e9c14f" : "#c99a22") + '" transform="rotate(' + (-50 + i * 6) + " " + x + " " + y + ')"/>';
+    x = 240 - x;
+    s += '<ellipse cx="' + x + '" cy="' + y + '" rx="9" ry="4" fill="' + (i % 2 ? "#e9c14f" : "#c99a22") + '" transform="rotate(' + (50 - i * 6) + " " + x + " " + y + ')"/>';
+  }
+  return s + '<circle cx="120" cy="79" r="3.5" fill="#fff3c4"/>';
+})();
+function moon(x, y, r) {
+  /* Platzhalter #SK wird in art() durch die Himmels-ID ersetzt */
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#f6dd95"/><circle cx="' + (x + r * 0.45) + '" cy="' + (y - r * 0.2) + '" r="' + r * 0.85 + '" fill="url(#SK)"/>';
+}
+var GREEN = ["#3f5e3a", "#7d9a58", "#48683f"], NIGHT = ["#1f3a30", "#2f5241", "#1a2f27"], SEA = ["#2f7f8f", "#5fb3b0", "#256a7c"];
+
+function flower(x, y, c, k) {
+  return '<g transform="translate(' + x + " " + y + ") scale(" + (k || 1) + ')"><circle r="6" cx="0" cy="-8" fill="' + c + '"/><circle r="6" cx="8" cy="-2" fill="' + c + '"/><circle r="6" cx="5" cy="7" fill="' + c + '"/><circle r="6" cx="-5" cy="7" fill="' + c + '"/><circle r="6" cx="-8" cy="-2" fill="' + c + '"/><circle r="4" fill="#ffd95e"/></g>';
+}
+var BLOSSOM = ["#d9829b", "#f4bfcb", "#c96f8a"];
+
+var ARTS = {
+  foxj: { sky: ["#fff6ec", "#f3bfc6"], hill: BLOSSOM,
+    body: '<circle cx="120" cy="100" r="70" fill="#e0483f"/>' + FOX +
+      flower(34, 52, "#f7c6d2", 0.9) + flower(208, 44, "#f7c6d2", 0.8) + flower(196, 112, "#fbe0e6", 0.6) + flower(30, 118, "#fbe0e6", 0.6) },
+  japan: { sky: ["#fff6ec", "#f6c9c4"], hill: BLOSSOM,
+    body: '<circle cx="150" cy="62" r="36" fill="#e0483f"/>' +
+      '<path d="M22 176L98 82Q112 70 126 82L204 176Z" fill="#5f7fa6"/>' +
+      '<path d="M98 82Q112 70 126 82L142 102L130 95L122 106L112 95L102 106L92 97L82 102Z" fill="#fffdf8"/>' +
+      '<g fill="#d8433f"><rect x="170" y="106" width="8" height="64"/><rect x="206" y="106" width="8" height="64"/><rect x="160" y="98" width="64" height="9" rx="3"/><rect x="168" y="116" width="48" height="6"/></g>' +
+      flower(40, 46, "#f7c6d2", 0.9) + flower(70, 30, "#fbe0e6", 0.6) + flower(28, 96, "#fbe0e6", 0.7) + flower(214, 40, "#f7c6d2", 0.6) },
+  foxp: { sky: ["#f4efd9", "#a9be8e"], hill: GREEN,
+    body: '<circle cx="120" cy="104" r="74" fill="none" stroke="#e7b84a" stroke-width="5" opacity=".8"/>' + FOX + CROWN },
+  foxg: { sky: ["#6f8f84", "#1f332d"], hill: NIGHT,
+    body: '<circle cx="120" cy="104" r="74" fill="none" stroke="#e7b84a" stroke-width="5" opacity=".55"/>' + FOX + LAUREL },
+  belle: { sky: ["#fbeed6", "#e6b9a6"], hill: GREEN,
+    body: '<path d="M120 176V112" stroke="#3f6e3a" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M120 138C104 136 96 126 94 116C108 116 118 124 120 138Z" fill="#55874a"/><path d="M120 148C136 146 144 136 146 126C132 126 122 134 120 148Z" fill="#55874a"/>' +
+      '<circle cx="120" cy="88" r="33" fill="#b3263e"/><circle cx="112" cy="82" r="25" fill="#cf3f58"/><circle cx="124" cy="92" r="19" fill="#b3263e"/><circle cx="118" cy="88" r="12" fill="#e0607a"/>' +
+      '<path d="M118 88m-5 1a6 6 0 1 1 7 5a11 11 0 1 1-13-12" fill="none" stroke="#8e1b36" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<rect x="34" y="118" width="46" height="12" rx="3" fill="#8a5a2b"/><rect x="38" y="106" width="40" height="12" rx="3" fill="#5f8f86"/><rect x="36" y="94" width="36" height="12" rx="3" fill="#d9a441"/>' },
+  jasmine: { sky: ["#7a6aa8", "#2a2148"], hill: ["#3a2d63", "#57468a", "#2f2452"],
+    body: moon(184, 44, 20) +
+      '<circle cx="76" cy="86" r="17" fill="#f2a03d"/><circle cx="164" cy="86" r="17" fill="#f2a03d"/><circle cx="76" cy="87" r="9" fill="#5a3418"/><circle cx="164" cy="87" r="9" fill="#5a3418"/>' +
+      '<ellipse cx="120" cy="124" rx="57" ry="45" fill="#f2a03d"/>' +
+      '<path d="M120 80l-6 20h12zM98 86l3 17 8-13zM142 86l-3 17-8-13zM64 118l18 4-17 8zM176 118l-18 4 17 8zM68 136l15 1-13 8zM172 136l-15 1 13 8z" fill="#3b2412"/>' +
+      '<ellipse cx="101" cy="151" rx="21" ry="16" fill="#fff6e6"/><ellipse cx="139" cy="151" rx="21" ry="16" fill="#fff6e6"/>' +
+      '<circle cx="102" cy="128" r="8" fill="#e9c14f"/><circle cx="138" cy="128" r="8" fill="#e9c14f"/>' + eye(102, 128, 4.6) + eye(138, 128, 4.6) },
+  moana: { sky: ["#ffe3a8", "#f29a6b"], hill: SEA,
+    body: '<circle cx="120" cy="92" r="46" fill="#fff1c4" opacity=".75"/>' +
+      '<path d="M120 142V58" stroke="#6b4423" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M125 64Q168 100 164 134H125Z" fill="#fff8e6" stroke="#c9a56a" stroke-width="2"/><path d="M115 76Q88 108 90 134H115Z" fill="#f6e2b8" stroke="#c9a56a" stroke-width="2"/>' +
+      '<path d="M72 138Q120 152 168 138L158 158Q120 166 82 158Z" fill="#8a5a2b"/><path d="M76 144Q120 156 164 144" fill="none" stroke="#c98a3c" stroke-width="3"/>' +
+      '<g transform="translate(44 60)"><circle r="6" cx="0" cy="-8" fill="#ef6f8f"/><circle r="6" cx="8" cy="-2" fill="#ef6f8f"/><circle r="6" cx="5" cy="7" fill="#ef6f8f"/><circle r="6" cx="-5" cy="7" fill="#ef6f8f"/><circle r="6" cx="-8" cy="-2" fill="#ef6f8f"/><circle r="4" fill="#ffd95e"/></g>' },
+  rapunzel: { sky: ["#f7d9c0", "#8d7bb5"], hill: GREEN,
+    body: (function () {
+        var s = "", L = [[44, 50], [84, 30], [196, 58], [168, 28], [210, 100], [28, 104]];
+        L.forEach(function (p, i) {
+          s += '<circle cx="' + p[0] + '" cy="' + (p[1] + 7) + '" r="15" fill="#ffe08a" opacity=".28"/>' +
+            '<rect x="' + (p[0] - 6) + '" y="' + p[1] + '" width="12" height="15" rx="4" fill="' + (i % 2 ? "#ffd166" : "#ffb84d") + '"/>';
+        });
+        return s;
+      })() +
+      '<rect x="146" y="100" width="62" height="12" rx="6" fill="#2c2a2e" transform="rotate(-32 146 106)"/>' +
+      '<circle cx="120" cy="112" r="38" fill="#3d3a40"/><circle cx="120" cy="112" r="30" fill="#58545c"/>' +
+      '<path d="M100 100a26 26 0 0 1 22-12" fill="none" stroke="#8a858f" stroke-width="4" stroke-linecap="round"/>' },
+  athena: { sky: ["#f6edcf", "#c3b47e"], hill: ["#5c6b34", "#8c9a55", "#4e5c2c"],
+    body: '<path d="M80 100L76 62L108 90Z" fill="#7a5234"/><path d="M160 100L164 62L132 90Z" fill="#7a5234"/>' +
+      '<ellipse cx="120" cy="128" rx="52" ry="48" fill="#8b5e3c"/>' +
+      '<path d="M120 96l-7 12h14z" fill="#6d472b"/>' +
+      '<circle cx="99" cy="124" r="23" fill="#f3e3c0"/><circle cx="141" cy="124" r="23" fill="#f3e3c0"/>' +
+      '<circle cx="99" cy="124" r="13" fill="#e2a93a"/><circle cx="141" cy="124" r="13" fill="#e2a93a"/>' + eye(99, 124, 8.5) + eye(141, 124, 8.5) +
+      '<path d="M113 134h14l-7 12z" fill="#e0a030"/>' +
+      '<g fill="#6f8440"><ellipse cx="36" cy="56" rx="11" ry="4.5" transform="rotate(-35 36 56)"/><ellipse cx="52" cy="46" rx="11" ry="4.5" transform="rotate(-10 52 46)"/><ellipse cx="204" cy="56" rx="11" ry="4.5" transform="rotate(35 204 56)"/><ellipse cx="188" cy="46" rx="11" ry="4.5" transform="rotate(10 188 46)"/></g>' },
+  aphrodite: { sky: ["#fde9df", "#f3a9b6"], hill: SEA,
+    body: '<circle cx="120" cy="96" r="50" fill="#fff4ea" opacity=".7"/>' +
+      '<path d="M120 160L58 124A64 64 0 0 1 182 124Z" fill="#f7b9c4" stroke="#d9798f" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="M120 160L72 100M120 160L94 84M120 160L120 78M120 160L146 84M120 160L168 100" stroke="#e58fa0" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="120" cy="128" r="13" fill="#fffaf5" stroke="#e9c9c0" stroke-width="2"/><circle cx="125" cy="123" r="3.5" fill="#fff"/>' +
+      '<path d="M40 62c6-8 14-8 18-2c4-6 12-6 18 2c-8-2-13 0-18 6c-5-6-10-8-18-6z" fill="#fffaf5"/><path d="M168 46c5-7 12-7 15-2c3-5 10-5 15 2c-7-2-11 0-15 5c-4-5-8-7-15-5z" fill="#fffaf5"/>' },
+  artemis: { sky: ["#5d7fa0", "#17263d"], hill: ["#1d3a3c", "#2f5a55", "#173032"],
+    body: moon(52, 46, 22) +
+      '<g fill="none" stroke="#6b4423" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M104 96C98 78 92 64 82 46M97 76L78 72M90 60L96 42"/><path d="M136 96C142 78 148 64 158 46M143 76L162 72M150 60L144 42"/></g>' +
+      '<ellipse cx="76" cy="108" rx="22" ry="11" fill="#c4905a" transform="rotate(-24 76 108)"/><ellipse cx="164" cy="108" rx="22" ry="11" fill="#c4905a" transform="rotate(24 164 108)"/>' +
+      '<ellipse cx="78" cy="108" rx="13" ry="5.5" fill="#f1c9a0" transform="rotate(-24 78 108)"/><ellipse cx="162" cy="108" rx="13" ry="5.5" fill="#f1c9a0" transform="rotate(24 162 108)"/>' +
+      '<ellipse cx="120" cy="130" rx="35" ry="38" fill="#c4905a"/><ellipse cx="120" cy="108" rx="14" ry="10" fill="#d9a873"/>' +
+      '<circle cx="104" cy="112" r="2.4" fill="#fff3dc"/><circle cx="137" cy="110" r="2.4" fill="#fff3dc"/><circle cx="120" cy="100" r="2" fill="#fff3dc"/>' +
+      eye(105, 130) + eye(135, 130) },
+  persephone: { sky: ["#6a4a72", "#1f1428"], hill: ["#2a2440", "#473a63", "#221c36"],
+    body: '<path d="M108 80l3-15 5 9 4-12 4 12 5-9 3 15z" fill="#8e1b36"/>' +
+      '<circle cx="120" cy="116" r="40" fill="#b3263e"/><path d="M92 100a34 34 0 0 1 20-18" fill="none" stroke="#e0607a" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M120 116L156 98A40 40 0 0 1 150 143Z" fill="#f6dccb" stroke="#8e1b36" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<g fill="#d0294a"><circle cx="138" cy="112" r="4"/><circle cx="148" cy="108" r="4"/><circle cx="146" cy="120" r="4"/><circle cx="136" cy="123" r="4"/><circle cx="146" cy="132" r="4"/><circle cx="154" cy="118" r="3.4"/></g>' +
+      '<g transform="translate(46 66)"><circle r="6" cx="0" cy="-8" fill="#f2c4d0"/><circle r="6" cx="8" cy="-2" fill="#f2c4d0"/><circle r="6" cx="5" cy="7" fill="#f2c4d0"/><circle r="6" cx="-5" cy="7" fill="#f2c4d0"/><circle r="6" cx="-8" cy="-2" fill="#f2c4d0"/><circle r="4" fill="#ffd95e"/></g>' }
+};
+
+function art(key, cls) {
+  var a = ARTS[key], hl = a.hill, id = "sk-" + key;
+  var lf = hl === GREEN || hl === NIGHT ? "#b7cf8a" : "#ffffff";
+  if (hl === BLOSSOM) lf = "#fff3f5";
+  return '<svg class="art ' + (cls || "") + '" viewBox="0 0 240 190" role="img" aria-hidden="true">' +
+    '<defs><radialGradient id="' + id + '" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="' + a.sky[0] + '"/><stop offset="1" stop-color="' + a.sky[1] + '"/></radialGradient>' +
+    '<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#d99a1e"/></linearGradient>' +
+    '<clipPath id="cp"><rect width="240" height="190"/></clipPath></defs>' +
+    '<g clip-path="url(#cp)"><rect width="240" height="190" fill="url(#' + id + ')"/>' +
+    spark(30, 30) + spark(206, 24, 0.8) + spark(150, 16, 0.6) + spark(96, 22, 0.7) + spark(222, 78, 0.6) + spark(16, 84, 0.7) +
+    a.body.split("#SK").join("#" + id) +
+    scal(160, 15, 0, hl[0]) + scal(174, 17, -9, hl[1]) + scal(190, 16, -4, hl[2]) +
+    leaf(40, 168, 20, lf) + leaf(92, 160, -30, lf) + leaf(150, 170, 40, lf) + leaf(204, 162, -15, lf) + leaf(120, 182, 10, lf) + leaf(64, 184, -40, lf) + leaf(182, 184, 25, lf) +
+    "</g></svg>";
+}
+
+function ground() {
+  var css = getComputedStyle(document.body);
+  var g1 = css.getPropertyValue("--g1").trim(), g2 = css.getPropertyValue("--g2").trim(), g3 = css.getPropertyValue("--g3").trim();
+  var w = 1600;
+  document.getElementById("ground").innerHTML =
+    '<svg viewBox="0 0 ' + w + ' 130" preserveAspectRatio="xMidYMax slice">' +
+    scal(40, 30, 0, g1, w) + scal(74, 34, -20, g2, w) + scal(106, 32, -8, g3, w) + "</svg>";
+}
+
+/* ---------- Logik ---------- */
+var app = document.getElementById("app");
+var params = new URLSearchParams(location.search);
+var guest = (params.get("n") || params.get("name") || "").replace(/[<>&"]/g, "").slice(0, 24);
+var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+var lang = T[params.get("l")] ? params.get("l") : (T[nav] ? nav : "en");
+var theme = { g: "g", j: "j" }[params.get("t")] || "p";
+var ICON = { p: "👑 ", g: "⚡ ", j: "🗾 " }, NEXT = { p: "g", g: "j", j: "p" };
+var MAIL = ["florian", "kaiserlichkeit.de"].join("@"); /* Empfänger des Ergebnisses */
+var answers = [];
+var step = 0;
+
+var KUMPEL = true;
+var WAVE = " 👊";
+lang = "de"; theme = "j";
+
+
+function cur() {
+  if (theme === "g") return { Q: QG, R: RG, KEYS: KEYS_G };
+  if (theme === "j") return { Q: QJ, R: RJ, KEYS: KEYS_J };
+  return { Q: Q, R: R, KEYS: KEYS };
+}
+function tt(k) { var t = T[lang], sub = t[theme]; return sub && sub[k] ? sub[k] : t[k]; }
+
+function h(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = tt("title") + " 👑";
+  document.body.className = "t-" + theme;
+  var mc = document.querySelector('meta[name="theme-color"]');
+  if (mc) mc.content = { p: "#a9be8e", g: "#1f332d", j: "#f0b7c0" }[theme];
+  ground();
+}
+
+function intro() {
+  var t = T[lang];
+  var names = { en: "English", es: "Español", de: "Deutsch" };
+  var btns = Object.keys(names).map(function (l) {
+    return '<button data-l="' + l + '" class="' + (l === lang ? "on" : "") + '">' + names[l] + "</button>";
+  }).join("");
+  var picks = ["p", "g", "j"].map(function (k, i) {
+    return '<button data-t="' + k + '" class="' + (k === theme ? "on" : "") + '">' + ICON[k] + h(t.pick[i]) + "</button>";
+  }).join("");
+  app.innerHTML =
+    '<section class="card center">' +
+      art("fox" + theme) +
+      '<h1 class="title">' + h(tt("title")) + "</h1>" +
+      (guest ? '<p class="hello">' + h(t.hello) + ", " + h(guest) + WAVE + "</p>" : "") +
+      "<p>" + h(tt("intro")) + "</p>" +
+      '<p class="muted">' + h(t.warn) + "</p>" +
+      (KUMPEL ? "" : '<div class="langs themes">' + picks + "</div>" +
+      '<div class="langs" style="margin-top:10px">' + btns + "</div>") +
+      '<button class="btn" id="go">' + h(t.start) + "</button>" +
+    "</section>" +
+    "<footer>" + h(tt("foot")) + "</footer>";
+  app.querySelectorAll(".langs button[data-l]").forEach(function (b) {
+    b.onclick = function () { setLang(b.dataset.l); intro(); };
+  });
+  app.querySelectorAll(".langs button[data-t]").forEach(function (b) {
+    b.onclick = function () { theme = b.dataset.t; setLang(lang); intro(); };
+  });
+  document.getElementById("go").onclick = function () { answers = []; step = 0; question(); };
+  window.scrollTo(0, 0);
+}
+
+function question() {
+  var Q = cur().Q;
+  var t = T[lang], q = Q[step], txt = q[lang];
+  /* Reihenfolge der Antworten je Frage rotieren, damit das Muster nicht auffällt */
+  var order = [0, 1, 2, 3].map(function (i) { return (i + step) % 4; });
+  var opts = order.map(function (i) {
+    return '<button class="opt' + (answers[step] === i ? " pick" : "") + '" data-i="' + i + '">' +
+      '<span class="e">' + q.e[i] + "</span><span>" + h(txt[i + 1]) + "</span></button>";
+  }).join("");
+  app.innerHTML =
+    '<section class="card">' +
+      '<div class="bar"><span style="width:' + (step / Q.length * 100) + '%"></span></div>' +
+      '<div class="step">' + h(t.q) + " " + (step + 1) + " " + h(t.of) + " " + Q.length + "</div>" +
+      "<h2>" + h(txt[0]) + "</h2>" + opts +
+      (step > 0 ? '<button class="back" id="back">' + h(t.back) + "</button>" : "") +
+    "</section>";
+  app.querySelectorAll(".opt").forEach(function (b) {
+    b.onclick = function () {
+      answers[step] = Number(b.dataset.i);
+      b.classList.add("pick");
+      setTimeout(function () {
+        step++;
+        if (step < Q.length) question(); else result();
+      }, 220);
+    };
+  });
+  var back = document.getElementById("back");
+  if (back) back.onclick = function () { step--; question(); };
+  window.scrollTo(0, 0);
+}
+
+function winner() {
+  var score = [0, 0, 0, 0];
+  answers.forEach(function (a) { score[a]++; });
+  var best = 0;
+  /* Gleichstand: die zuletzt gewählte der führenden Antworten gewinnt */
+  var max = Math.max.apply(null, score);
+  for (var i = answers.length - 1; i >= 0; i--) {
+    if (score[answers[i]] === max) { best = answers[i]; break; }
+  }
+  return cur().KEYS[best];
+}
+
+function result() {
+  var t = T[lang], key = winner(), r = cur().R[key], x = r[lang];
+  var tags = x.tags.map(function (g) { return '<span class="tag">' + h(g) + "</span>"; }).join("");
+  app.innerHTML =
+    '<section class="card">' +
+      art(r.art || key, "pop") +
+      '<p class="center muted" style="margin:14px 0 0">' + h(tt("youAre")) + "</p>" +
+      (theme === "j" ? "" : '<p class="center epi">' + h(t.epi) + "</p>") +
+      '<h1 class="center title" style="margin-top:2px">' + h(x.name) + "</h1>" +
+      '<div class="center" style="margin-bottom:12px">' + tags + "</div>" +
+      "<p>" + h(x.text) + "</p>" +
+      '<div class="meter"><div class="row"><span>' + h(t.meter) + '</span><span class="gold" id="pct">0 %</span></div>' +
+        '<div class="bar" style="margin:0"><span id="pbar" style="width:0%"></span></div></div>' +
+      (theme === "j" && !KUMPEL ? geisha() : "") +
+      '<div class="decree"><div class="t">📜 ' + h(t.decree) + "</div><div>" + h(x.decree) + "</div></div>" +
+      '<button class="btn" id="share">' + h(t.share) + "</button>" +
+      '<button class="btn ghost" id="other">' + (KUMPEL ? "🧭 " : ICON[NEXT[theme]]) + h(t.other) + "</button>" +
+      '<button class="btn ghost" id="again">' + h(t.again) + "</button>" +
+    "</section>" +
+    "<footer>" + h(tt("foot")) + "</footer>";
+
+  setTimeout(function () {
+    document.getElementById("pbar").style.width = r.pct + "%";
+    var n = 0, el = document.getElementById("pct");
+    var iv = setInterval(function () {
+      n += 3; if (n >= r.pct) { n = r.pct; clearInterval(iv); }
+      el.textContent = n + " %";
+    }, 25);
+  }, 300);
+
+  document.getElementById("again").onclick = intro;
+  document.getElementById("other").onclick = function () {
+    if (KUMPEL) { location.href = "tour.html" + (guest ? "?n=" + encodeURIComponent(guest) : ""); return; }
+    theme = NEXT[theme]; setLang(lang); answers = []; step = 0; question();
+  };
+  document.getElementById("share").onclick = function () {
+    var text = tt("shareText").call(t, x.name);
+    location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("👑 " + x.name) +
+      "&body=" + encodeURIComponent(text + "\n\n" + guest);
+  };
+  confetti();
+  window.scrollTo(0, 0);
+}
+
+function confetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var set = ["#d99a1e", "#ffe08a", "#7d9a58", "#f08a3c", "#b7cf8a", "#e2506c"];
+  for (var i = 0; i < 34; i++) {
+    var s = document.createElement("span");
+    s.className = "confetti";
+    s.style.background = set[i % set.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = 2.2 + Math.random() * 2.4 + "s";
+    s.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.appendChild(s);
+    (function (n) { setTimeout(function () { n.remove(); }, 5800); })(s);
+  }
+}
+
+(function stars() {
+  var box = document.getElementById("stars");
+  for (var i = 0; i < 22; i++) {
+    var s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 70 + "%";
+    s.style.animationDelay = Math.random() * 4 + "s";
+    box.appendChild(s);
+  }
+})();
+
+setLang(lang);
+intro();
+</script>
+</body>
+</html>

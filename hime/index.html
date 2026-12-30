@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f0b7c0">
+<title>🔒</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #3a2a1c;
+    background: radial-gradient(110% 75% at 50% 28%, #fff3ea 0%, #f0b7c0 100%) fixed; display: flex; justify-content: center; padding: 18vh 16px 40px; }
+  .card { width: 100%; max-width: 420px; background: rgba(251,245,228,.96); border: 2px solid rgba(120,84,30,.28); border-radius: 28px; padding: 26px 20px;
+    text-align: center; box-shadow: 0 8px 0 rgba(60,40,20,.12), 0 24px 50px rgba(40,30,10,.22); }
+  .fox { font-size: 54px; line-height: 1; }
+  p { line-height: 1.5; margin: 12px 0; }
+  input { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 14px; border: 2px solid #e9a9b8; text-align: center; }
+  button { width: 100%; margin-top: 10px; font: inherit; font-size: 17px; font-weight: 800; padding: 13px; border-radius: 16px; cursor: pointer; color: #5a3608;
+    border: 2px solid #b97a12; background: linear-gradient(180deg, #ffe9a6, #e9ae33); box-shadow: 0 4px 0 #a86f10; }
+  #err { color: #c0395a; min-height: 1.5em; font-size: 14.5px; }
+  .wait #pw, .wait #go { display: none; }
+</style>
+</head>
+<body>
+<div class="card wait" id="card"><div class="fox">🦊</div><p id="txt">…</p>
+<input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="go"></button><p id="err"></p></div>
+<script>
+/* Kennwortschleuse: holt den Seitenschlüssel (key.json), entschlüsselt die Seite im Browser und zeigt sie an */
+(function () {
+  var ENC = "index.enc";
+  var L = {
+    de: ["Diese Seite ist nur für dich. Das Kennwort hat Flo dir geschickt.", "Kennwort", "Öffnen", "Das Kennwort passt nicht.", "Die Seite ist gerade nicht erreichbar. Versuch es später noch einmal."],
+    en: ["This page is just for you. Flo sent you the password.", "Password", "Open", "That password does not fit.", "The page cannot be reached right now. Please try again later."],
+    es: ["Esta página es solo para ti. Flo te ha enviado la contraseña.", "Contraseña", "Abrir", "La contraseña no encaja.", "La página no está disponible ahora mismo. Inténtalo más tarde."]
+  };
+  var q = new URLSearchParams(location.search), nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var t = L[q.get("l")] || L[nav] || L.en;
+  var card = document.getElementById("card"), pw = document.getElementById("pw"), err = document.getElementById("err");
+  function unb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function unseal(key, bytes) { bytes = new Uint8Array(bytes); return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.slice(0, 12) }, key, bytes.slice(12)); }
+  function ask(msg) { card.className = "card"; document.getElementById("txt").textContent = t[0]; pw.placeholder = t[1]; document.getElementById("go").textContent = t[2]; err.textContent = msg || ""; }
+  var KJ = null;
+  function open(pass) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]).then(function (k) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(KJ.salt), iterations: 600000, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    }).then(function (k) { return unseal(k, unb64(KJ.wrap)); }).then(function (raw) {
+      return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    }).then(function (pk) {
+      return fetch(ENC + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("netz"); return r.arrayBuffer(); })
+        .then(function (b) { return unseal(pk, b).catch(function () { throw new Error("netz"); }); });
+    }).then(function (buf) {
+      try { localStorage.setItem("extra-pass", pass); } catch (e) {}
+      var html = new TextDecoder().decode(buf);
+      document.open(); document.write(html); document.close();
+    });
+  }
+  function attempt(pass, quiet) {
+    card.className = "card wait"; err.textContent = "";
+    open(pass).catch(function (e) { ask(e && e.message === "netz" ? t[4] : quiet ? "" : t[3]); });
+  }
+  document.getElementById("go").onclick = function () { if (pw.value.trim()) attempt(pw.value.trim()); };
+  pw.onkeydown = function (e) { if (e.key === "Enter") document.getElementById("go").onclick(); };
+  fetch("key.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    KJ = j; var p = ""; try { p = localStorage.getItem("extra-pass") || ""; } catch (e) {}
+    if (p) attempt(p, true); else ask();
+  }).catch(function () { ask(t[4]); });
+})();
+</script>
+</body>
+</html>

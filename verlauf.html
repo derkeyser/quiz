@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f0b7c0">
+<title>Reiseverlauf 🗾</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<style>
+  :root {
+    --ink: #3a2a1c; --muted: #7b6a54; --line: rgba(120,84,30,.28);
+    --gold: #d99a1e; --gold2: #ffe08a; --brown: #7a4e12; --rose: #a8455f; --done: #4f7d4a;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: radial-gradient(110% 75% at 50% 28%, #fff3ea 0%, #f0b7c0 100%) fixed;
+    display: flex; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 16px 60px;
+  }
+  main { width: 100%; max-width: 560px; }
+  .card { background: rgba(251,245,228,.96); border: 2px solid var(--line); border-radius: 28px; padding: 20px 18px 22px;
+    box-shadow: 0 8px 0 rgba(60,40,20,.12), 0 24px 50px rgba(40,30,10,.22); }
+  h1 { font-size: clamp(27px, 7.6vw, 38px); line-height: 1.1; margin: 4px 0 8px; font-weight: 800; text-wrap: balance; text-align: center;
+    background: linear-gradient(180deg, var(--gold2) 10%, var(--gold) 70%, #b97a12 100%); -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-stroke: 1.5px var(--brown); filter: drop-shadow(0 3px 0 rgba(90,55,10,.3)); }
+  p { line-height: 1.5; margin: 0 0 12px; }
+  .status { text-align: center; font-weight: 700; color: var(--rose); margin-bottom: 14px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  #map { height: 310px; border-radius: 20px; border: 2px solid var(--line); background: #dfeaf0; z-index: 0; }
+  .pin { width: 26px; height: 26px; border-radius: 50%; background: #fffdf5; border: 2.5px solid #b7a58c; color: var(--muted);
+    font: 800 12px/21px ui-rounded, -apple-system, sans-serif; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,.25); }
+  .pin.done { background: #e0483f; border-color: #fff; color: #fff; }
+  .pin.now { width: 36px; height: 36px; font-size: 20px; line-height: 31px; background: #fff; border-color: #e0483f; }
+  .langs { display: flex; gap: 7px; margin: 0 0 14px; }
+  .langs button { flex: 1; padding: 9px 2px; border-radius: 13px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: #fff; border: 2px solid var(--line); color: var(--ink); }
+  .langs button.on { background: var(--gold2); border-color: var(--gold); }
+  .bar { height: 10px; border-radius: 99px; background: rgba(120,84,30,.16); overflow: hidden; margin: 14px 0 4px; }
+  .bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ffe08a, #f08a3c); }
+  .day { margin-top: 14px; padding: 14px 14px 12px; border-radius: 20px; background: #fffdf5; border: 2px solid var(--line); scroll-margin-top: 12px; }
+  .day.todo { opacity: .78; }
+  .day.done { border-color: #9dbb8f; }
+  .day.cur { border-color: #e0483f; box-shadow: 0 0 0 3px rgba(224,72,63,.18); opacity: 1; }
+  .dh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .dn { font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--rose); font-weight: 800; }
+  .badge { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 99px; white-space: nowrap; background: #eee6d6; color: var(--muted); }
+  .done .badge { background: #dcebc6; color: var(--done); }
+  .cur .badge { background: #e0483f; color: #fff; }
+  .rt { font-size: 19px; font-weight: 800; margin: 3px 0 2px; }
+  .legs { font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+  .it { display: flex; align-items: center; gap: 10px; padding: 5px 0; line-height: 1.3; }
+  .it img { width: 46px; height: 46px; border-radius: 11px; object-fit: cover; flex: none; border: 1.5px solid var(--line); }
+  .it .em { width: 46px; flex: none; text-align: center; font-size: 22px; }
+  .say { margin-top: 10px; padding: 11px 13px; border-radius: 15px; background: rgba(255,224,138,.3); border: 2px dashed var(--gold); white-space: pre-wrap; line-height: 1.45; }
+  .say b, .priv b { display: block; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; color: #b97a12; }
+  .priv { margin-top: 10px; padding: 11px 13px; border-radius: 15px; background: #fdeef2; border: 2px solid #e9a9b8; white-space: pre-wrap; line-height: 1.45; }
+  .priv b { color: #c0395a; }
+  .ph { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+  .ph figure { margin: 0; }
+  .ph img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 13px; display: block; cursor: zoom-in; border: 1.5px solid var(--line); }
+  .ph figure:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .ph figcaption { font-size: 12.5px; color: var(--muted); padding: 3px 2px 0; }
+  .box { position: fixed; inset: 0; background: rgba(20,12,8,.93); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; cursor: zoom-out; }
+  .box img { max-width: 100%; max-height: 86vh; border-radius: 10px; }
+  .box div { color: #fff; margin-top: 10px; text-align: center; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; line-height: 1.5; }
+  details summary { cursor: pointer; }
+  a { color: var(--rose); }
+</style>
+</head>
+<body>
+<main id="app"><div class="card"><p class="muted" style="text-align:center;margin:20px 0">…</p></div></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script>
+/* ---------- Reiseverlauf: liest data/trip.json, zeigt Karte und Tagesstationen ---------- */
+var ROOT = ""; /*ROOT*/
+var EXTRA = ""; /*EXTRA*/
+var LANGS = ["de"]; /*LANGS*/
+
+var T = {
+  de: { day: "Tag", of: "von", todo: "geplant", done: "✓ erreicht", now: "📍 hier gerade", by: "notiert", priv: "Nur für dich",
+    notyet: "Noch nicht gestartet. So sieht der Plan aus.", at: "gerade in", over: "Reise beendet. Alle Stationen erreicht.",
+    hidden: "Die Route wird noch ausgearbeitet. Schau bald wieder vorbei.", fail: "Der Reiseverlauf konnte nicht geladen werden.",
+    to: "nach", approx: "ca.", h: "Std.", min: "Min.", credits: "Bildnachweise der Vorschaubilder (Wikimedia Commons)",
+    mode: { train: "🚄", bus: "🚌", ferry: "⛴️", plane: "✈️", car: "🚗", walk: "🚶" }, updated: "Die Seite zeigt immer den neuesten Stand." },
+  en: { day: "Day", of: "of", todo: "planned", done: "✓ reached", now: "📍 here right now", by: "notes", priv: "Just for you",
+    notyet: "Not started yet. This is the plan.", at: "currently in", over: "Trip finished. Every stop reached.",
+    hidden: "The route is still being worked out. Check back soon.", fail: "The trip log could not be loaded.",
+    to: "to", approx: "approx.", h: "h", min: "min", credits: "Credits for the preview photos (Wikimedia Commons)",
+    mode: { train: "🚄", bus: "🚌", ferry: "⛴️", plane: "✈️", car: "🚗", walk: "🚶" }, updated: "This page always shows the latest state." },
+  es: { day: "Día", of: "de", todo: "previsto", done: "✓ hecho", now: "📍 aquí ahora mismo", by: "apunta", priv: "Solo para ti",
+    notyet: "Todavía no ha empezado. Este es el plan.", at: "ahora en", over: "Viaje terminado. Todas las paradas hechas.",
+    hidden: "La ruta aún se está preparando. Vuelve pronto.", fail: "No se ha podido cargar el diario de viaje.",
+    to: "a", approx: "aprox.", h: "h", min: "min", credits: "Créditos de las fotos de muestra (Wikimedia Commons)",
+    mode: { train: "🚄", bus: "🚌", ferry: "⛴️", plane: "✈️", car: "🚗", walk: "🚶" }, updated: "Esta página muestra siempre el último estado." }
+};
+var app = document.getElementById("app");
+var params = new URLSearchParams(location.search);
+var nav = (navigator.language || "de").slice(0, 2).toLowerCase();
+var lang = LANGS.indexOf(params.get("l")) >= 0 ? params.get("l") : (LANGS.indexOf(nav) >= 0 ? nav : LANGS[0]);
+var TRIP = null, XTRA = { days: {} }, map = null;
+var XRAW = null, XKEY = null, LOCKED = false, XURL = {};
+var LOCK = {
+  de: ["🔒 Hier liegt etwas nur für dich. Das Kennwort dazu hat Flo dir geschickt.", "Kennwort", "Öffnen", "Das Kennwort passt nicht."],
+  en: ["🔒 There is something here just for you. Flo sent you the password.", "Password", "Open", "That password does not fit."],
+  es: ["🔒 Aquí hay algo solo para ti. Flo te ha enviado la contraseña.", "Contraseña", "Abrir", "La contraseña no encaja."]
+};
+/* ---------- Verschlüsselung des Zusatzkanals: AES-GCM, Schlüssel per PBKDF2 aus dem Kennwort ---------- */
+function b64(buf) { var s = "", u = new Uint8Array(buf); for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+function unb64(s) { var b = atob(s.replace(/\s/g, "")), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function deriveKey(pass, salt) {
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]).then(function (k) {
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 600000, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  });
+}
+function seal(key, bytes) {
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, bytes).then(function (ct) { var o = new Uint8Array(12 + ct.byteLength); o.set(iv); o.set(new Uint8Array(ct), 12); return o; });
+}
+function unseal(key, bytes) { bytes = new Uint8Array(bytes); return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.slice(0, 12) }, key, bytes.slice(12)); }
+
+function unlock(pass) {
+  if (!(XRAW && XRAW.data)) { LOCKED = false; return Promise.resolve(true); }
+  if (!pass) { LOCKED = true; return Promise.resolve(false); }
+  return deriveKey(pass, unb64(XRAW.salt)).then(function (k) {
+    return unseal(k, unb64(XRAW.data)).then(function (buf) {
+      XTRA = JSON.parse(new TextDecoder().decode(buf)); XKEY = k; LOCKED = false;
+      try { localStorage.setItem("extra-pass", pass); } catch (e) {}
+      return true;
+    }, function () { LOCKED = true; return false; });
+  });
+}
+
+
+function h(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+function tx(o) { return typeof o === "string" ? o : (o && (o[lang] || o.de || o.en)) || ""; }
+function pname(k) { var p = TRIP.places[k]; return p ? tx(p.name) : k; }
+function dur(m) { var t = T[lang], hh = Math.floor(m / 60), mm = m % 60; return t.approx + " " + (hh ? hh + " " + t.h : "") + (hh && mm ? " " : "") + (mm ? mm + " " + t.min : ""); }
+function get(u) { return fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+function dateOf(i) {
+  if (!TRIP.start) return "";
+  var d = new Date(TRIP.start + "T12:00:00"); if (isNaN(d)) return "";
+  d.setDate(d.getDate() + i);
+  return d.toLocaleDateString(lang, { weekday: "short", day: "numeric", month: "short" });
+}
+function reached() { var n = 0; TRIP.days.forEach(function (d, i) { if (d.released) n = i + 1; }); return n; }
+function route(d) { var out = []; d.route.forEach(function (k) { var n = pname(k); if (out[out.length - 1] !== n) out.push(n); }); return out.join(" → "); }
+function photos(list) {
+  if (!list || !list.length) return "";
+  return '<div class="ph">' + list.map(function (p) {
+    var encd = /\.bin$/.test(p.src);
+    return '<figure><img ' + (encd ? 'data-enc="' + h(ROOT + p.src) + '"' : 'loading="lazy" src="' + h(ROOT + p.src) + '"') + ' alt="" data-cap="' + h(p.cap || "") + '">' + (p.cap ? "<figcaption>" + h(p.cap) + "</figcaption>" : "") + "</figure>";
+  }).join("") + "</div>";
+}
+
+function render() {
+  var t = T[lang], n = reached(), total = TRIP.days.length;
+  document.documentElement.lang = lang;
+  document.title = tx(TRIP.title) + " 🗾";
+  var show = TRIP.published || params.has("vorschau");
+  var langs = LANGS.length > 1 ? '<div class="langs">' + LANGS.map(function (l) {
+    return '<button data-l="' + l + '" class="' + (l === lang ? "on" : "") + '">' + { de: "Deutsch", en: "English", es: "Español" }[l] + "</button>"; }).join("") + "</div>" : "";
+  if (!show) {
+    app.innerHTML = '<div class="card">' + langs + "<h1>" + h(tx(TRIP.title)) + '</h1><p class="status">' + h(t.hidden) + "</p></div>";
+    bind(); return;
+  }
+  var status = n === 0 ? t.notyet : n >= total ? t.over : t.day + " " + n + " " + t.of + " " + total + " · " + t.at + " " + pname(TRIP.days[n - 1].route[TRIP.days[n - 1].route.length - 1]);
+  var days = TRIP.days.map(function (d, i) {
+    var cls = d.released ? (i === n - 1 && n < total ? "cur" : "done") : "todo";
+    var legs = (d.legs || []).map(function (l) { return (t.mode[l.mode] || "➡️") + " " + t.to + " " + h(pname(l.to)) + ", " + dur(l.min); }).join(" · ");
+    var its = d.items.map(function (id) { var it = TRIP.items[id]; if (!it) return "";
+      return '<div class="it">' + (it.img ? '<img loading="lazy" alt="" src="' + h(ROOT + it.img) + '">' : '<span class="em">' + it.e + "</span>") + "<span>" + it.e + " " + h(tx(it.name)) + "</span></div>"; }).join("");
+    var also = (d.also || []).map(function (a) { var s = tx(a), m = s.match(/^(\S+)\s(.*)$/); return '<div class="it"><span class="em">' + h(m ? m[1] : "•") + "</span><span>" + h(m ? m[2] : s) + "</span></div>"; }).join("");
+    var x = EXTRA && XTRA.days ? XTRA.days[i + 1] : null;
+    return '<div class="day ' + cls + '" id="d' + (i + 1) + '"><div class="dh"><span class="dn">' + h(t.day) + " " + (i + 1) + (dateOf(i) ? " · " + h(dateOf(i)) : "") + "</span>" +
+      '<span class="badge">' + h(cls === "cur" ? t.now : d.released ? t.done : t.todo) + "</span></div>" +
+      '<div class="rt">' + h(route(d)) + "</div>" + (legs ? '<div class="legs">' + legs + "</div>" : "") + also + its +
+      (d.released && d.note ? '<div class="say"><b>' + h(TRIP.traveller || "") + " " + h(t.by) + "</b>" + h(d.note) + "</div>" : "") +
+      (d.released ? photos(d.photos) : "") +
+      (d.released && x && (x.note || (x.photos && x.photos.length)) ? '<div class="priv"><b>🦊 ' + h(t.priv) + "</b>" + h(x.note || "") + photos(x.photos) + "</div>" : "") +
+      "</div>";
+  }).join("");
+  var seen = {}, cr = [];
+  TRIP.days.forEach(function (d) { d.items.forEach(function (id) { var it = TRIP.items[id]; if (it && it.credit && !seen[id]) { seen[id] = 1; cr.push(h(tx(it.name)) + ": " + h(it.credit)); } }); });
+  app.innerHTML = '<div class="card">' + langs + "<h1>" + h(tx(TRIP.title)) + '</h1><p class="status">' + h(status) + "</p>" +
+    (EXTRA && LOCKED ? '<div class="priv" style="margin:0 0 14px;white-space:normal">' + h(LOCK[lang][0]) + '<div class="langs" style="margin:9px 0 0"><input id="xp" type="text" autocomplete="off" autocapitalize="off" placeholder="' + h(LOCK[lang][1]) +
+      '" style="flex:2;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border-radius:13px;border:2px solid #e9a9b8"><button id="xgo">' + h(LOCK[lang][2]) + '</button></div><div id="xerr" class="muted" style="color:#c0395a;margin-top:6px"></div></div>' : "") +
+    '<div id="map"></div><div class="bar"><span style="width:' + (n / total * 100) + '%"></span></div>' +
+    '<p class="muted" style="text-align:center;margin:0">' + n + " / " + total + "</p>" + days + "</div>" +
+    "<footer>" + h(t.updated) + (cr.length ? "<details><summary>" + h(t.credits) + "</summary><div>" + cr.join("<br>") + "</div></details>" : "") + "</footer>";
+  bind(); drawMap(n);
+}
+
+function bind() {
+  app.querySelectorAll(".langs button[data-l]").forEach(function (b) { b.onclick = function () { lang = b.dataset.l; render(); }; });
+  var go = document.getElementById("xgo");
+  if (go) go.onclick = function () {
+    unlock(document.getElementById("xp").value.trim()).then(function (ok) { if (ok) render(); else document.getElementById("xerr").textContent = LOCK[lang][3]; });
+  };
+  app.querySelectorAll("img[data-enc]").forEach(function (im) {
+    var u = im.dataset.enc;
+    if (XURL[u]) { im.src = XURL[u]; return; }
+    if (!XKEY) return;
+    fetch(u, { cache: "force-cache" }).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return unseal(XKEY, b); })
+      .then(function (b) { XURL[u] = URL.createObjectURL(new Blob([b], { type: "image/jpeg" })); im.src = XURL[u]; }).catch(function () {});
+  });
+  app.querySelectorAll(".ph img").forEach(function (im) {
+    im.onclick = function () {
+      var o = document.createElement("div"); o.className = "box";
+      o.innerHTML = '<img src="' + h(im.getAttribute("src")) + '" alt="">' + (im.dataset.cap ? "<div>" + h(im.dataset.cap) + "</div>" : "");
+      o.onclick = function () { o.remove(); }; document.body.appendChild(o);
+    };
+  });
+}
+
+function drawMap(n) {
+  if (!window.L) { document.getElementById("map").style.display = "none"; return; }
+  if (map) { map.remove(); map = null; }
+  map = L.map("map", { scrollWheelZoom: false, attributionControl: true });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap" }).addTo(map);
+  var pts = [], seg = [], first = {}, last = null;
+  TRIP.days.forEach(function (d, i) {
+    d.route.forEach(function (k) {
+      var p = TRIP.places[k]; if (!p) return;
+      if (last !== k) { pts.push({ k: k, ll: [p.lat, p.lon], day: i }); last = k; }
+      if (!(k in first)) first[k] = i;
+    });
+  });
+  var doneTo = -1; pts.forEach(function (p, j) { if (p.day < n) doneTo = j; });
+  var all = pts.map(function (p) { return p.ll; });
+  if (!all.length) return;
+  L.polyline(all, { color: "#9a8a76", weight: 3, dashArray: "5 8", opacity: .9 }).addTo(map);
+  if (doneTo > 0) L.polyline(all.slice(0, doneTo + 1), { color: "#e0483f", weight: 4.5 }).addTo(map);
+  var cur = n > 0 && n < TRIP.days.length ? TRIP.days[n - 1].route[TRIP.days[n - 1].route.length - 1] : null;
+  Object.keys(first).forEach(function (k) {
+    var p = TRIP.places[k], isCur = k === cur, done = first[k] < n;
+    var ic = L.divIcon({ className: "", iconSize: isCur ? [36, 36] : [26, 26], html: '<div class="pin ' + (isCur ? "now" : done ? "done" : "") + '">' + (isCur ? "🦊" : first[k] + 1) + "</div>" });
+    L.marker([p.lat, p.lon], { icon: ic, zIndexOffset: isCur ? 1000 : 0 }).addTo(map).bindTooltip(pname(k))
+      .on("click", function () { var el = document.getElementById("d" + (first[k] + 1)); if (el) el.scrollIntoView({ behavior: "smooth" }); });
+  });
+  map.fitBounds(L.latLngBounds(all), { padding: [26, 26] });
+}
+
+get(ROOT + "data/trip.json").then(function (d) {
+  TRIP = d;
+  return EXTRA ? get(EXTRA).then(function (x) {
+    if (x && x.data) { XRAW = x; var p = ""; try { p = localStorage.getItem("extra-pass") || ""; } catch (e) {} return unlock(p); }
+  }, function () {}) : null;
+}).then(render).catch(function () {
+  app.innerHTML = '<div class="card"><p class="status">' + T[lang].fail + "</p></div>";
+});
+</script>
+</body>
+</html>

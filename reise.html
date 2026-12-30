@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f0b7c0">
+<title>Mission Japan 🗾</title>
+<style>
+  :root {
+    --ink: #3a2a1c; --muted: #7b6a54; --cream: #fbf5e4; --line: rgba(120,84,30,.28);
+    --gold: #d99a1e; --gold2: #ffe08a; --brown: #7a4e12; --fox: #f08a3c;
+    --g1: #3f5e3a; --g2: #7d9a58; --g3: #55774a;
+    --sky1: #f1ecd6; --sky2: #a9be8e;
+  }
+  body.t-g { --sky1: #6f8f84; --sky2: #1f332d; --g1: #1f3a30; --g2: #2f5241; --g3: #264636; }
+  body.t-j { --sky1: #fff3ea; --sky2: #f0b7c0; --g1: #b9627d; --g2: #f0b3c2; --g3: #d98aa2; }
+  body.t-j h2 { color: #a8455f; }
+  body.t-j .tag { color: #a8455f; }
+  .themes { gap: 7px; }
+  .themes button { font-size: 13px; padding: 13px 1px; white-space: nowrap; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(110% 75% at 50% 28%, var(--sky1) 0%, var(--sky2) 100%) fixed;
+    display: flex; justify-content: center;
+    padding: max(20px, env(safe-area-inset-top)) 16px 150px;
+    overflow-x: hidden; transition: background .4s;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stars i {
+    position: absolute; width: 6px; height: 6px; background: var(--gold2); opacity: 0;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: tw 5s infinite;
+  }
+  @keyframes tw { 0%,100% { opacity: 0; transform: scale(.6);} 50% { opacity: .85; transform: scale(1.4);} }
+  .ground { position: fixed; left: 0; right: 0; bottom: 0; height: 130px; z-index: 0; pointer-events: none; }
+  .ground svg { width: 100%; height: 100%; display: block; }
+  main { position: relative; z-index: 1; width: 100%; max-width: 520px; }
+  .card {
+    background: rgba(251,245,228,.95); border: 2px solid var(--line); border-radius: 28px;
+    padding: 22px 20px 24px; box-shadow: 0 8px 0 rgba(60,40,20,.12), 0 24px 50px rgba(40,30,10,.22);
+    animation: in .45s ease both;
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(14px);} to { opacity: 1; transform: none;} }
+  h1, h2, .btn, .hello { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: clamp(30px, 8.4vw, 42px); line-height: 1.08; margin: 14px 0 12px; text-wrap: balance; font-weight: 800; }
+  h2 { font-size: clamp(21px, 5.8vw, 27px); line-height: 1.22; margin: 6px 0 16px; text-wrap: balance; font-weight: 800; color: var(--g1); }
+  body.t-g h2 { color: #2f5241; }
+  .title {
+    background: linear-gradient(180deg, var(--gold2) 10%, var(--gold) 70%, #b97a12 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 1.6px var(--brown);
+    filter: drop-shadow(0 3px 0 rgba(90,55,10,.35));
+    letter-spacing: .2px;
+  }
+  p { line-height: 1.55; margin: 0 0 14px; }
+  .art { display: block; width: 100%; height: auto; border-radius: 20px; border: 2px solid var(--line); }
+  .pop { animation: pop .7s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0;} to { transform: none; opacity: 1;} }
+  .center { text-align: center; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .gold { color: #b97a12; font-weight: 800; }
+  .epi { font-size: 16px; font-weight: 800; font-style: italic; color: var(--fox); margin: 6px 0 0; line-height: 1.3; text-wrap: balance; }
+  .hello { font-size: 21px; font-weight: 800; color: var(--fox); margin-bottom: 10px; }
+  .langs { display: flex; gap: 10px; margin: 18px 0 6px; }
+  .langs button {
+    flex: 1; padding: 13px 6px; border-radius: 16px; font: inherit; font-size: 15px; cursor: pointer;
+    background: #fffdf5; color: var(--ink); border: 2px solid var(--line); font-weight: 700;
+  }
+  .langs button.on { background: var(--g3); color: #fffdf5; border-color: var(--g1); }
+  .btn {
+    display: block; width: 100%; padding: 16px 18px; margin-top: 16px; border: 2px solid var(--brown); border-radius: 18px;
+    font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; color: #4a2e08; text-align: center; text-decoration: none;
+    background: linear-gradient(180deg, var(--gold2), var(--gold));
+    box-shadow: 0 5px 0 #9a6a12;
+  }
+  .btn.ghost { background: #fffdf5; color: var(--ink); border: 2px solid var(--line); box-shadow: 0 4px 0 rgba(60,40,20,.12); font-weight: 700; margin-top: 12px; }
+  .btn:active, .opt:active { transform: translateY(3px); box-shadow: none; }
+  .bar { height: 10px; background: rgba(60,40,20,.12); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+  .bar span { display: block; height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--gold2), var(--fox)); transition: width .35s ease; }
+  .step { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--fox); font-weight: 800; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; cursor: pointer;
+    padding: 14px 15px; margin-top: 11px; border-radius: 18px; font: inherit; font-size: 16px; line-height: 1.4;
+    background: #fffdf5; color: var(--ink); border: 2px solid var(--line);
+    box-shadow: 0 4px 0 rgba(60,40,20,.10); transition: background .15s, border-color .15s;
+  }
+  .opt .e { font-size: 22px; line-height: 1.2; flex: none; }
+  .opt.pick { background: #ffeeb8; border-color: var(--gold); }
+  @media (hover: hover) { .opt:hover { background: #fff6d6; } }
+  .back { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; margin-top: 16px; cursor: pointer; padding: 6px 0; }
+  .tag { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line); background: #fffdf5; font-size: 13px; font-weight: 700; margin: 0 4px 8px; color: var(--g1); }
+  .whisper { position: relative; margin: 16px 0 6px; padding: 14px 14px 12px; border-radius: 18px; background: #fff; border: 2px solid #e9a9b8; text-align: center; }
+  .whisper::before { content: ""; position: absolute; top: -11px; left: 50%; width: 18px; height: 18px; margin-left: -9px; background: #fff; border-left: 2px solid #e9a9b8; border-top: 2px solid #e9a9b8; transform: rotate(45deg); }
+  .whisper .jp { font-size: 25px; font-weight: 800; color: #c0395a; letter-spacing: .05em; line-height: 1.3; }
+  .decree { margin: 18px 0 4px; padding: 16px; border-radius: 18px; border: 2px dashed var(--gold); background: rgba(255,224,138,.28); }
+  .decree .t { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #b97a12; margin-bottom: 8px; font-weight: 800; }
+  .meter { margin: 16px 0 6px; }
+  .meter .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; font-weight: 700; }
+  footer { text-align: center; color: var(--ink); font-size: 11.5px; margin-top: 16px; opacity: .65; line-height: 1.5; }
+  body.t-g footer { color: #e9efe2; }
+  .confetti { position: fixed; top: -20px; width: 11px; height: 16px; pointer-events: none; z-index: 5; animation: fall linear forwards;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  @keyframes fall { to { transform: translateY(112vh) rotate(600deg); opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  .it { padding: 13px 13px 12px; margin-top: 11px; border-radius: 18px; background: #fffdf5; border: 2px solid var(--line); }
+  .ph { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 11px; background: #eadfce; }
+  details { margin-top: 10px; text-align: left; }
+  details summary { text-align: center; cursor: pointer; }
+  details div { margin-top: 6px; }
+  .ih { display: flex; gap: 11px; align-items: flex-start; }
+  .ih .e { font-size: 24px; line-height: 1.15; flex: none; }
+  .ih b { display: block; font-size: 16px; line-height: 1.3; }
+  .ih .muted { margin-top: 2px; line-height: 1.4; }
+  .seg { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .seg button[data-v="3"] { flex: 0 0 100%; padding-top: 8px; padding-bottom: 8px; font-size: 13.5px; background: transparent; border-style: dashed; color: var(--muted); }
+  .seg button.on[data-v="3"] { background: #dfe8f3; border-color: #7f97b5; border-style: solid; color: var(--ink, #3a2a1c); }
+  .seg button {
+    flex: 1; padding: 10px 2px; border-radius: 13px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    background: #fff; border: 2px solid var(--line); color: var(--ink); white-space: nowrap;
+  }
+  .seg button.on[data-v="2"] { background: #ffe08a; border-color: var(--gold); }
+  .seg button.on[data-v="1"] { background: #dcebc6; border-color: #7d9a58; }
+  .seg button.on[data-v="0"] { background: #eee3df; border-color: #b79a90; color: var(--muted); }
+  .seg.season { flex-wrap: nowrap; gap: 5px; }
+  .seg.season button { min-width: 0; padding-left: 0; padding-right: 0; font-size: 12.5px; }
+  .seg.season button.on { background: #f7c6d2; border-color: #c96f8a; }
+  .sub { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--fox); font-weight: 800; margin: 22px 0 0; }
+  textarea {
+    display: block; width: 100%; min-height: 84px; margin-top: 10px; padding: 12px 13px; border-radius: 16px; resize: vertical;
+    font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink); background: #fffdf5; border: 2px solid var(--line);
+  }
+  .chips { text-align: center; margin: 4px 0 14px; line-height: 2.2; }
+  .chips .tag { margin: 0 2px; }
+  .chips .arr { color: #a8455f; font-weight: 800; }
+  .day { margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: #fffdf5; border: 2px solid var(--line); }
+  .day .d { font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #a8455f; font-weight: 800; }
+  .day ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .day li { padding: 3px 0; line-height: 1.4; }
+  .day li.soft { color: var(--muted); }
+  .note { margin-top: 16px; }
+</style>
+</head>
+<body class="t-j">
+<div class="stars" id="stars"></div>
+<div class="ground" id="ground"></div>
+<main id="app"></main>
+
+<script>
+/* ---------- Texte: en / es / de ---------- */
+var LI = { en: 0, es: 1, de: 2 };
+var T = { de: {
+  "title": "Mission Japan",
+  "hello": "Moin",
+  "intro": "Flo will 13 Tage nach Japan. Sein Wissensstand: Sushi, Shinkansen und drei Wörter aus Animes. Allein plant er das nicht unfallfrei. Also entscheidest du: Was muss er sehen, was wäre nett, was kann er sich sparen? Aus deinen Kreuzen entsteht seine Rundreise.",
+  "warn": "Dauert etwa vier Minuten. Ob du Japan kennst, ist egal. Eine Meinung hast du ja immer.",
+  "start": "Los, Reiseleiter",
+  "stage": "Etappe",
+  "of": "von",
+  "next": "Weiter",
+  "finish": "Route berechnen",
+  "back": "← Zurück",
+  "rate": ["⭐ Muss", "👍 Nett", "🙅 Sparen", "🤷 War ich noch nicht"],
+  "sugQ": "Was fehlt auf der Liste? Deine eigenen Vorschläge",
+  "sugPh": "Ein Ort pro Zeile ...",
+  "sugR": "Deine Vorschläge",
+  "unk": "Da warst du selbst noch nicht",
+  "unkText": "Flo meldet sich freiwillig als Vorkoster und berichtet.",
+  "pages": [["Tokio", "Hier landet er. Was davon darf er nicht verpassen?"], ["Tagesausflüge ab Tokio", "Jeder kostet einen ganzen Tag. Wähle weise."], ["Japanische Alpen und Kanazawa", "Der Umweg durch die Berge. Lohnt er sich?"], ["Kyoto, Nara und der heilige Berg", "Tempel bis zum Abwinken. Welche zählen wirklich?"], ["Osaka und der Westen", "Essen, Burgen, Inseln und ein Ort zum Stillwerden."], ["Das Drumherum", "Dinge, die in keinen Zeitplan passen und trotzdem zählen."]],
+  "seasonQ": "Wann soll er fliegen?",
+  "seasons": ["🌸 Frühling", "☀️ Sommer", "🍁 Herbst", "❄️ Winter"],
+  "tipQ": "Dein Tipp oder deine Warnung, gern auch ungefragt",
+  "tipPh": "Ein Ort, ein Gericht, eine Warnung ...",
+  "by": function (n) { return n ? "Flos Rundreise, abgesegnet von " + n : "Flos Rundreise, abgesegnet von dir"; },
+  "resTitle": "13 Tage Japan",
+  "day": "Tag",
+  "verdict": function (m, s, any) {
+      if (!any) return "Du hast ihm praktisch alles gestrichen. 13 Tage Konbini und Hotelzimmer. Unter Freunden nennt man das Sabotage.";
+      var a = m >= 12 ? m + " Mal Muss. Du schickst ihn auf einen Gewaltmarsch. Er wird Blasen an den Füßen haben und dir die Schuld geben."
+        : m >= 5 ? m + " Pflichttermine, der Rest ist Kür. Überraschend vernünftig für deine Verhältnisse."
+        : "Nur " + m + " Mal Muss. Entweder wirst du weich oder dir ist Japan egal. Flo tippt auf beides.";
+      return a + (s > 0 ? " Gestrichen hast du " + s + " Dinge. Er hat kurz protestiert und dann nachgegeben. Wie immer." : "");
+    },
+  "slot": {
+  "arrive": "🛬 Ankunft, Jetlag, erste Ramen",
+  "travel": "🚄 Fahrt nach ",
+  "back": "🚄 Shinkansen zurück nach Tokio",
+  "depart": "🛫 Abflug mit Übergepäck",
+  "filler": "🍡 Treiben lassen, essen, staunen",
+  "shop": "🛍️ Letzte Souvenirs",
+  "free": ["🎒 Freier Tag: verlaufen und es Entdeckung nennen", "🥤 Freier Tag: Getränkeautomaten systematisch testen", "📸 Freier Tag: dir Essensfotos schicken, bis du ihn stumm schaltest"]
+},
+  "extras": "Nebenbei Pflicht",
+  "maybe": "Wenn Zeit bleibt",
+  "over": "Passt nicht mehr in 13 Tage",
+  "overText": "Klingt nach einem Grund für Reise Nummer zwei. Dann kommst du gefälligst mit.",
+  "seasonR": "Reisezeit",
+  "tipR": "Dein Geheimtipp",
+  "decree": "Kleingedrucktes",
+  "decreeText": "Mit deinen Kreuzen haftest du für diese Route. Regen, Warteschlangen und verpasste Züge gehen auf dich. Wird es gut, war es selbstverständlich Flos Idee. Dein Honorar: ein Souvenir aus dem Konbini, Auswahl ohne Mitspracherecht.",
+  "share": "Route an Flo schicken",
+  "share2": "Teilen oder kopieren",
+  "copied": "Kopiert ✓",
+  "again": "Nochmal bewerten",
+  "other": "🗾 Zum Japan-Quiz",
+  "mail": {
+  "must": "MUSS",
+  "nice": "NETT",
+  "skip": "SPAREN",
+  "none": "OHNE URTEIL",
+  "unk": "WAR ICH NOCH NICHT",
+  "sug": "VORSCHLÄGE",
+  "route": "ROUTE"
+},
+  "foot": "Unter Kumpels geplant. Die Route ist ein Entwurf, kein Reisebüro."
+} };
+
+/* ---------- Ziele: Seite, Kennung, Zone, Standort, halbe Tage, Symbol, Name, Kurztext [en, es, de] ---------- */
+var CITY = { Tokyo: ["Tokyo", "Tokio", "Tokio"], Kyoto: ["Kyoto", "Kioto", "Kyoto"] };
+var RAW = [
+  [0, "shibuya", "tok", "Tokyo", 1, "🌃", ["Shibuya Crossing & Shinjuku by night", "Cruce de Shibuya y Shinjuku de noche", "Shibuya-Kreuzung und Shinjuku bei Nacht"],
+    ["Neon, crowds and Flo standing in everyone's way.", "Neón, multitudes y Flo estorbando a todo el mundo.", "Neon, Menschenmassen und Flo, der allen im Weg steht."]],
+  [0, "asakusa", "tok", "Tokyo", 1, "🏮", "Sensō-ji & Asakusa",
+    ["Old Tokyo, incense and a fortune slip he won't be able to read.", "El Tokio antiguo, incienso y un omikuji que no sabrá leer.", "Altes Tokio, Weihrauch und ein Orakelzettel, den er nicht lesen kann."]],
+  [0, "teamlab", "tok", "Tokyo", 1, "✨", "teamLab",
+    ["Digital art, mirrors, bare feet. Instagram trap or actual magic?", "Arte digital, espejos y pies descalzos. ¿Postureo o magia de verdad?", "Digitale Kunst, Spiegel, nackte Füße. Instagram-Falle oder echte Magie?"]],
+  [0, "tsukiji", "tok", "Tokyo", 1, "🍣", ["Sushi breakfast at Tsukiji market", "Desayuno de sushi en el mercado de Tsukiji", "Sushi-Frühstück am Tsukiji-Markt"],
+    ["Raw fish at 8 a.m. Character building.", "Pescado crudo a las 8 de la mañana. Forja el carácter.", "Roher Fisch um acht Uhr morgens. Charakterbildend."]],
+  [0, "akiba", "tok", "Tokyo", 1, "🎮", "Akihabara",
+    ["Arcades, anime, eight floors of gadgets. He may never come back out.", "Recreativas, anime y ocho plantas de cacharros. Puede que no vuelva a salir.", "Spielhallen, Anime, acht Etagen Technik. Eventuell kommt er nie wieder raus."]],
+  [0, "harajuku", "tok", "Tokyo", 1, "🎀", ["Harajuku & Meiji Shrine", "Harajuku y el santuario Meiji", "Harajuku und Meiji-Schrein"],
+    ["Crêpes and chaos first, then a silent forest in the middle of the city.", "Primero crepes y caos, luego un bosque en silencio en plena ciudad.", "Erst Crêpes und Chaos, dann ein stiller Wald mitten in der Stadt."]],
+  [0, "ghibli", "tok", "Tokyo", 1, "🌱", ["Ghibli Museum", "Museo Ghibli", "Ghibli-Museum"],
+    ["Totoro, tiny doors and tickets that sell out in seconds.", "Totoro, puertas diminutas y entradas que se agotan en segundos.", "Totoro, winzige Türen und Tickets, die in Sekunden weg sind."]],
+
+  [1, "nikko", "tok", "Nikkō", 2, "🐒", "Nikkō",
+    ["Golden shrines in a cedar forest and the three wise monkeys.", "Santuarios dorados entre cedros y los tres monos sabios.", "Goldene Schreine im Zedernwald und die drei weisen Affen."]],
+  [1, "kamakura", "tok", "Kamakura", 2, "🗿", "Kamakura",
+    ["The Great Buddha, the sea and a very relaxed day.", "El Gran Buda, el mar y un día muy tranquilo.", "Der Große Buddha, das Meer und ein sehr entspannter Tag."]],
+  [1, "fuji", "tok", "Hakone", 2, "🗻", ["Hakone & Mount Fuji", "Hakone y el monte Fuji", "Hakone und der Fuji"],
+    ["Hot springs with a view of Fuji, if Fuji feels like showing up.", "Aguas termales con vistas al Fuji, si al Fuji le apetece dejarse ver.", "Heiße Quellen mit Blick auf den Fuji, falls der Fuji Lust hat, sich zu zeigen."]],
+
+  [2, "matsumoto", "alp", "Matsumoto", 1, "🏯", ["Matsumoto Castle", "Castillo de Matsumoto", "Burg Matsumoto"],
+    ["The black crow castle, with stairs steeper than his learning curve.", "El castillo del cuervo negro, con escaleras más empinadas que su curva de aprendizaje.", "Die schwarze Krähenburg mit Treppen, steiler als seine Lernkurve."]],
+  [2, "monkeys", "alp", "Nagano", 2, "🐵", ["Snow monkeys of Jigokudani", "Monos de nieve de Jigokudani", "Schneeaffen von Jigokudani"],
+    ["Monkeys in a hot spring, more relaxed than he will ever be.", "Monos en aguas termales, más relajados de lo que él estará jamás.", "Affen im heißen Bad, entspannter als er es je sein wird."]],
+  [2, "takayama", "alp", "Takayama", 2, "🏘️", "Takayama",
+    ["Old wooden streets, a morning market and Hida beef.", "Calles de madera, mercado matutino y ternera de Hida.", "Alte Holzgassen, Morgenmarkt und Hida-Rind."]],
+  [2, "shirakawa", "alp", "Shirakawa-gō", 1, "🛖", "Shirakawa-gō",
+    ["Thatched farmhouses straight out of a fairy tale.", "Casas con tejado de paja sacadas de un cuento.", "Strohgedeckte Bauernhäuser wie aus dem Märchen."]],
+  [2, "kanazawa", "alp", "Kanazawa", 2, "🍃", "Kanazawa",
+    ["Kenroku-en garden, the samurai quarter and gold leaf on ice cream.", "El jardín Kenroku-en, el barrio samurái y pan de oro sobre el helado.", "Kenroku-en-Garten, Samurai-Viertel und Blattgold auf dem Eis."]],
+
+  [3, "inari", "kan", "Kyoto", 1, "⛩️", "Fushimi Inari",
+    ["Ten thousand red gates and fox statues everywhere. He will take that personally.", "Diez mil torii rojos y estatuas de zorros por todas partes. Se lo va a tomar como algo personal.", "Zehntausend rote Tore und überall Fuchsstatuen. Er wird es persönlich nehmen."]],
+  [3, "kinkaku", "kan", "Kyoto", 1, "🌟", ["Kinkaku-ji, the Golden Pavilion", "Kinkaku-ji, el Pabellón Dorado", "Kinkaku-ji, der Goldene Pavillon"],
+    ["A temple covered in gold. Subtle it is not.", "Un templo cubierto de oro. Discreto no es.", "Ein Tempel ganz in Gold. Dezent ist anders."]],
+  [3, "arashiyama", "kan", "Kyoto", 1, "🎋", ["Arashiyama bamboo grove", "Bosque de bambú de Arashiyama", "Bambuswald von Arashiyama"],
+    ["Magical at 6 a.m., a queue at 10. Worth the alarm clock?", "Mágico a las 6, una cola a las 10. ¿Merece el madrugón?", "Um sechs magisch, um zehn eine Warteschlange. Den Wecker wert?"]],
+  [3, "gion", "kan", "Kyoto", 1, "🌆", ["Gion & Kiyomizu-dera at dusk", "Gion y Kiyomizu-dera al atardecer", "Gion und Kiyomizu-dera in der Dämmerung"],
+    ["Lantern light, wooden lanes and the view over Kyoto.", "Farolillos, callejuelas de madera y la vista sobre Kioto.", "Laternenlicht, Holzgassen und der Blick über Kyoto."]],
+  [3, "tea", "kan", "Kyoto", 1, "🍵", ["Tea ceremony", "Ceremonia del té", "Teezeremonie"],
+    ["Forty minutes of sitting still and being quiet. Can he do it?", "Cuarenta minutos sentado y en silencio. ¿Será capaz?", "Vierzig Minuten still sitzen und schweigen. Schafft er das?"]],
+  [3, "nara", "kan", "Nara", 2, "🦌", "Nara",
+    ["The giant Buddha and deer that bow before they rob you.", "El Buda gigante y ciervos que hacen una reverencia antes de atracarte.", "Der Riesenbuddha und Rehe, die sich verbeugen, bevor sie dich ausrauben."]],
+  [3, "koya", "kan", "Kōya-san", 2, "🧘", ["Temple stay on Mount Kōya", "Noche en un templo del monte Kōya", "Tempelübernachtung auf dem Kōya-san"],
+    ["Monks' cuisine, prayers at 6 a.m. and a cemetery in the cedar forest.", "Cocina de monjes, oración a las 6 y un cementerio entre cedros.", "Mönchsküche, Morgengebet um sechs und ein Friedhof im Zedernwald."]],
+
+  [4, "dotonbori", "kan", "Osaka", 1, "🐙", ["Dōtonbori street food", "Comida callejera en Dōtonbori", "Streetfood in Dōtonbori"],
+    ["Takoyaki, okonomiyaki and neon. Eat until you drop, as Osaka demands.", "Takoyaki, okonomiyaki y neón. Comer hasta reventar, como manda Osaka.", "Takoyaki, Okonomiyaki und Neon. Essen bis zum Umfallen, wie Osaka es verlangt."]],
+  [4, "usj", "kan", "Osaka", 2, "🍄", "Super Nintendo World",
+    ["A grown man in a Mario cap. Do you want to be responsible for that?", "Un hombre adulto con gorra de Mario. ¿Quieres ser responsable de eso?", "Ein erwachsener Mann mit Mario-Mütze. Willst du das verantworten?"]],
+  [4, "osakajo", "kan", "Osaka", 1, "🏯", ["Osaka Castle", "Castillo de Osaka", "Burg Osaka"],
+    ["Impressive outside, a museum with a lift inside.", "Imponente por fuera, un museo con ascensor por dentro.", "Außen imposant, innen ein Museum mit Aufzug."]],
+  [4, "himeji", "west", "Himeji", 1, "🏯", ["Himeji Castle", "Castillo de Himeji", "Burg Himeji"],
+    ["The white heron, the most beautiful original castle in the country.", "La garza blanca, el castillo original más bonito del país.", "Der weiße Reiher, die schönste Originalburg des Landes."]],
+  [4, "naoshima", "west", "Naoshima", 2, "🎨", ["Naoshima art island", "Naoshima, la isla del arte", "Kunstinsel Naoshima"],
+    ["Museums built into the hills and a giant yellow pumpkin by the sea.", "Museos excavados en las colinas y una calabaza amarilla gigante junto al mar.", "Museen in den Hügeln und ein riesiger gelber Kürbis am Meer."]],
+  [4, "hiroshima", "west", "Hiroshima", 1, "🕊️", ["Hiroshima Peace Park", "Parque de la Paz de Hiroshima", "Friedenspark Hiroshima"],
+    ["Quiet, heavy, important. And afterwards the best okonomiyaki.", "Silencioso, duro, importante. Y después, el mejor okonomiyaki.", "Still, schwer, wichtig. Und danach das beste Okonomiyaki."]],
+  [4, "miyajima", "west", "Miyajima", 1, "⛩️", "Miyajima",
+    ["The torii standing in the sea and more deer with bad manners.", "El torii que flota en el mar y más ciervos sin modales.", "Das Torii im Meer und noch mehr Rehe ohne Manieren."]],
+
+  [5, "karaoke", null, "", 0, "🎤", "Karaoke",
+    ["A private booth, a tambourine and Flo's version of your favourite song.", "Una cabina privada, una pandereta y la versión de Flo de tu canción favorita.", "Eine Kabine, ein Tamburin und Flos Version deines Lieblingslieds."]],
+  [5, "onsen", null, "", 0, "♨️", ["A night in a ryokan with onsen", "Una noche en un ryokan con onsen", "Eine Nacht im Ryokan mit Onsen"],
+    ["Tatami, yukata and a dinner of eleven tiny courses.", "Tatami, yukata y una cena de once platos diminutos.", "Tatami, Yukata und ein Abendessen aus elf winzigen Gängen."]],
+  [5, "ramen", null, "", 0, "🍜", ["A serious ramen crawl", "Ruta seria de ramen", "Ernsthafte Ramen-Tour"],
+    ["Ticket machine, counter seat, loud slurping. He is ready.", "Máquina de tickets, barra y sorber con ruido. Está preparado.", "Ticketautomat, Tresenplatz, lautes Schlürfen. Er ist bereit."]],
+  [5, "konbini", null, "", 0, "🍙", ["Konbini breakfast", "Desayuno de konbini", "Konbini-Frühstück"],
+    ["Onigiri, egg sandwich and the eternal question of how to open the wrapper.", "Onigiri, sándwich de huevo y la eterna duda de cómo se abre el envoltorio.", "Onigiri, Eiersandwich und die ewige Frage, wie man die Folie aufbekommt."]],
+  [5, "purikura", null, "", 0, "📸", "Purikura",
+    ["Photo booth with giant eyes and sparkles. There would be evidence.", "Fotomatón con ojos gigantes y brillitos. Quedarían pruebas.", "Fotoautomat mit Riesenaugen und Glitzer. Es gäbe Beweisfotos."]],
+  [5, "yukata", null, "", 0, "👘", ["Wearing a yukata in Kyoto", "Pasear en yukata por Kioto", "Im Yukata durch Kyoto"],
+    ["Elegant or a walking bathrobe? Your call.", "¿Elegante o un albornoz con patas? Tú decides.", "Elegant oder ein wandelnder Bademantel? Deine Entscheidung."]]
+];
+var ITEMS = RAW.map(function (r, i) {
+  return { i: i, page: r[0], id: r[1], zone: r[2], base: r[3], h: r[4], e: r[5], name: r[6], txt: r[7] };
+});
+/* Fotos: Wikimedia Commons. Kennung: [Urheber, Lizenz] */
+var PH = {"shibuya": ["David Kernan", "CC BY 4.0"], "asakusa": ["Akonnchiroll", "CC0"], "tsukiji": ["Cheng-en Cheng", "CC BY-SA 2.0"], "akiba": ["Phineyes", "CC0"], "teamlab": ["Sasa0403", "CC BY-SA 4.0"], "harajuku": ["Akonnchiroll", "CC BY-SA 4.0"], "ghibli": ["Fotointheworld", "CC BY 4.0"], "nikko": ["663highland", "CC BY-SA 4.0"], "kamakura": ["ProtoplasmaKid", "CC BY 4.0"], "fuji": ["663highland", "CC BY-SA 4.0"], "matsumoto": ["Lightning toothed whale (稲妻ノ歯鯨)", "CC BY-SA 4.0"], "monkeys": ["Rocktendo & Adam Gman", "CC BY-SA 4.0"], "takayama": ["Raita Futo from Tokyo, Japan", "CC BY 2.0"], "shirakawa": ["663highland", "CC BY 2.5"], "kanazawa": ["Japanexperterna.se", "CC BY-SA 3.0"], "inari": ["Basile Morin", "CC BY-SA 4.0"], "kinkaku": ["Nacaru", "CC BY-SA 4.0"], "arashiyama": ["Naokijp", "CC BY-SA 4.0"], "gion": ["Jordy Meow", "CC BY-SA 3.0"], "tea": ["Ermell", "CC BY-SA 4.0"], "nara": ["Feri88", "CC BY 3.0"], "koya": ["663highland", "CC BY 2.5"], "dotonbori": ["Type specimen", "CC BY-SA 3.0"], "usj": ["Japanexperterna.se", "CC BY-SA 2.0"], "osakajo": ["663highland", "CC BY 2.5"], "himeji": ["Nikos Kitsakis", "CC BY-SA 4.0"], "naoshima": ["Japanexperterna.se", "CC BY-SA 3.0"], "hiroshima": ["Oilstreet", "CC BY 2.5"], "miyajima": ["redlegsfan21", "CC BY-SA 2.0"], "karaoke": ["Orataw", "CC BY-SA 3.0"], "onsen": ["663highland", "CC BY 2.5"], "ramen": ["Quercus acuta", "CC BY-SA 4.0"], "konbini": ["脇山航", "CC BY-SA 4.0"], "purikura": ["Brian Adler", "Public domain"], "yukata": ["Basile Morin", "CC BY-SA 4.0"]};
+var ZONES = ["tok", "alp", "kan", "west"], DAYS = 13;
+
+/* ---------- Illustrationen ---------- */
+function scal(y, r, off, fill, w) {
+  var d = "M" + (off - r) + " " + y;
+  for (var x = off - r; x < (w || 240) + r; x += 2 * r) d += "a" + r + " " + r + " 0 0 1 " + 2 * r + " 0";
+  return '<path d="' + d + 'V400H-60Z" fill="' + fill + '"/>';
+}
+function leaf(x, y, a, fill) {
+  return '<path d="M0-5L3.2 0L0 5L-3.2 0Z" transform="translate(' + x + " " + y + ") rotate(" + a + ')" fill="' + fill + '"/>';
+}
+function spark(x, y, k) {
+  return '<path d="M0-4L1-1L4 0L1 1L0 4L-1 1L-4 0L-1-1Z" transform="translate(' + x + " " + y + ") scale(" + (k || 1) + ')" fill="#f6c95a" opacity=".85"/>';
+}
+function eye(x, y, r) {
+  r = r || 6;
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#2b1a10"/><circle cx="' + (x + r * 0.35) + '" cy="' + (y - r * 0.35) + '" r="' + r * 0.33 + '" fill="#fff"/>';
+}
+var FOX =
+  '<path d="M66 118L72 52L108 96Z" fill="#f08a3c"/><path d="M174 118L168 52L132 96Z" fill="#f08a3c"/>' +
+  '<path d="M76 104L77 70L98 96Z" fill="#4a2a14"/><path d="M164 104L163 70L142 96Z" fill="#4a2a14"/>' +
+  '<ellipse cx="120" cy="124" rx="58" ry="42" fill="#f08a3c"/>' +
+  '<ellipse cx="120" cy="106" rx="34" ry="16" fill="#c2aa78"/>' +
+  '<ellipse cx="100" cy="158" rx="21" ry="16" fill="#fffaf0"/><ellipse cx="140" cy="158" rx="21" ry="16" fill="#fffaf0"/>' +
+  eye(104, 131, 6.5) + eye(136, 131, 6.5);
+var GREEN = ["#3f5e3a", "#7d9a58", "#48683f"], NIGHT = ["#1f3a30", "#2f5241", "#1a2f27"], SEA = ["#2f7f8f", "#5fb3b0", "#256a7c"];
+
+function flower(x, y, c, k) {
+  return '<g transform="translate(' + x + " " + y + ") scale(" + (k || 1) + ')"><circle r="6" cx="0" cy="-8" fill="' + c + '"/><circle r="6" cx="8" cy="-2" fill="' + c + '"/><circle r="6" cx="5" cy="7" fill="' + c + '"/><circle r="6" cx="-5" cy="7" fill="' + c + '"/><circle r="6" cx="-8" cy="-2" fill="' + c + '"/><circle r="4" fill="#ffd95e"/></g>';
+}
+var BLOSSOM = ["#d9829b", "#f4bfcb", "#c96f8a"];
+var ARTS = {
+  foxj: { sky: ["#fff6ec", "#f3bfc6"], hill: BLOSSOM,
+    body: '<circle cx="120" cy="100" r="70" fill="#e0483f"/>' + FOX +
+      flower(34, 52, "#f7c6d2", 0.9) + flower(208, 44, "#f7c6d2", 0.8) + flower(196, 112, "#fbe0e6", 0.6) + flower(30, 118, "#fbe0e6", 0.6) },
+  japan: { sky: ["#fff6ec", "#f6c9c4"], hill: BLOSSOM,
+    body: '<circle cx="150" cy="62" r="36" fill="#e0483f"/>' +
+      '<path d="M22 176L98 82Q112 70 126 82L204 176Z" fill="#5f7fa6"/>' +
+      '<path d="M98 82Q112 70 126 82L142 102L130 95L122 106L112 95L102 106L92 97L82 102Z" fill="#fffdf8"/>' +
+      '<g fill="#d8433f"><rect x="170" y="106" width="8" height="64"/><rect x="206" y="106" width="8" height="64"/><rect x="160" y="98" width="64" height="9" rx="3"/><rect x="168" y="116" width="48" height="6"/></g>' +
+      flower(40, 46, "#f7c6d2", 0.9) + flower(70, 30, "#fbe0e6", 0.6) + flower(28, 96, "#fbe0e6", 0.7) + flower(214, 40, "#f7c6d2", 0.6) }
+};
+
+function art(key, cls) {
+  var a = ARTS[key], hl = a.hill, id = "sk-" + key;
+  var lf = hl === GREEN || hl === NIGHT ? "#b7cf8a" : "#ffffff";
+  if (hl === BLOSSOM) lf = "#fff3f5";
+  return '<svg class="art ' + (cls || "") + '" viewBox="0 0 240 190" role="img" aria-hidden="true">' +
+    '<defs><radialGradient id="' + id + '" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="' + a.sky[0] + '"/><stop offset="1" stop-color="' + a.sky[1] + '"/></radialGradient>' +
+    '<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#d99a1e"/></linearGradient>' +
+    '<clipPath id="cp"><rect width="240" height="190"/></clipPath></defs>' +
+    '<g clip-path="url(#cp)"><rect width="240" height="190" fill="url(#' + id + ')"/>' +
+    spark(30, 30) + spark(206, 24, 0.8) + spark(150, 16, 0.6) + spark(96, 22, 0.7) + spark(222, 78, 0.6) + spark(16, 84, 0.7) +
+    a.body.split("#SK").join("#" + id) +
+    scal(160, 15, 0, hl[0]) + scal(174, 17, -9, hl[1]) + scal(190, 16, -4, hl[2]) +
+    leaf(40, 168, 20, lf) + leaf(92, 160, -30, lf) + leaf(150, 170, 40, lf) + leaf(204, 162, -15, lf) + leaf(120, 182, 10, lf) + leaf(64, 184, -40, lf) + leaf(182, 184, 25, lf) +
+    "</g></svg>";
+}
+
+function ground() {
+  var css = getComputedStyle(document.body);
+  var g1 = css.getPropertyValue("--g1").trim(), g2 = css.getPropertyValue("--g2").trim(), g3 = css.getPropertyValue("--g3").trim();
+  var w = 1600;
+  document.getElementById("ground").innerHTML =
+    '<svg viewBox="0 0 ' + w + ' 130" preserveAspectRatio="xMidYMax slice">' +
+    scal(40, 30, 0, g1, w) + scal(74, 34, -20, g2, w) + scal(106, 32, -8, g3, w) + "</svg>";
+}
+
+/* ---------- Logik ---------- */
+var app = document.getElementById("app");
+var params = new URLSearchParams(location.search);
+var guest = (params.get("n") || params.get("name") || "").replace(/[<>&"]/g, "").slice(0, 24);
+var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+var lang = T[params.get("l")] ? params.get("l") : (T[nav] ? nav : "en");
+var MAIL = ["florian", "kaiserlichkeit.de"].join("@"); /* Empfänger des Ergebnisses */
+var rate = {}, season = -1, tip = "", sug = "", step = 0;
+function sugList() { return sug.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12); }
+
+var KUMPEL = true;
+var WAVE = " 👊";
+lang = "de";
+
+
+
+function h(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function nm(it) { return typeof it.name === "string" ? it.name : it.name[LI[lang]]; }
+function city(b) { return CITY[b] ? CITY[b][LI[lang]] : b; }
+
+function credits() {
+  var cap = { en: "Photo credits", es: "Créditos de las fotos", de: "Bildnachweise" }[lang];
+  return "<details><summary>" + cap + " (Wikimedia Commons)</summary><div>" + ITEMS.map(function (it) {
+    return h(nm(it)) + ": " + h(PH[it.id][0]) + ", " + h(PH[it.id][1]);
+  }).join("<br>") + "</div></details>";
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = T[l].title + " 🗾";
+  ground();
+}
+
+function intro() {
+  var t = T[lang];
+  var names = { en: "English", es: "Español", de: "Deutsch" };
+  var btns = Object.keys(names).map(function (l) {
+    return '<button data-l="' + l + '" class="' + (l === lang ? "on" : "") + '">' + names[l] + "</button>";
+  }).join("");
+  app.innerHTML =
+    '<section class="card center">' +
+      art("foxj") +
+      '<h1 class="title">' + h(t.title) + "</h1>" +
+      (guest ? '<p class="hello">' + h(t.hello) + ", " + h(guest) + WAVE + "</p>" : "") +
+      "<p>" + h(t.intro) + "</p>" +
+      '<p class="muted">' + h(t.warn) + "</p>" +
+      (KUMPEL ? "" : '<div class="langs">' + btns + "</div>") +
+      '<button class="btn" id="go">' + h(t.start) + "</button>" +
+    "</section>" +
+    "<footer>" + h(t.foot) + credits() + "</footer>";
+  app.querySelectorAll(".langs button").forEach(function (b) {
+    b.onclick = function () { setLang(b.dataset.l); intro(); };
+  });
+  document.getElementById("go").onclick = function () { step = 0; page(); };
+  window.scrollTo(0, 0);
+}
+
+function page() {
+  var t = T[lang], p = t.pages[step], last = step === t.pages.length - 1;
+  var list = ITEMS.filter(function (it) { return it.page === step; }).map(function (it) {
+    var seg = [2, 1, 0, 3].map(function (v, k) {
+      return '<button data-id="' + it.id + '" data-v="' + v + '" class="' + (rate[it.id] === v ? "on" : "") + '">' + h(t.rate[k]) + "</button>";
+    }).join("");
+    return '<div class="it"><img class="ph" loading="lazy" alt="" src="img/' + it.id + '.jpg"><div class="ih"><span class="e">' + it.e + "</span><div><b>" + h(nm(it)) + "</b>" +
+      '<div class="muted">' + h(it.txt[LI[lang]]) + "</div></div></div>" + '<div class="seg">' + seg + "</div></div>";
+  }).join("");
+  var extra = "";
+  if (last) {
+    extra = '<div class="sub">' + h(t.seasonQ) + '</div><div class="seg season">' +
+      t.seasons.map(function (s, k) { return '<button data-s="' + k + '" class="' + (season === k ? "on" : "") + '">' + h(s) + "</button>"; }).join("") +
+      '</div><div class="sub">' + h(t.tipQ) + '</div><textarea id="tip" maxlength="400" placeholder="' + h(t.tipPh) + '">' + h(tip) + "</textarea>" +
+      '<div class="sub">' + h(t.sugQ) + '</div><textarea id="sug" maxlength="400" placeholder="' + h(t.sugPh) + '">' + h(sug) + "</textarea>";
+  }
+  app.innerHTML =
+    '<section class="card">' +
+      '<div class="bar"><span style="width:' + (step / t.pages.length * 100) + '%"></span></div>' +
+      '<div class="step">' + h(t.stage) + " " + (step + 1) + " " + h(t.of) + " " + t.pages.length + "</div>" +
+      "<h2>" + h(p[0]) + "</h2>" + '<p class="muted" style="margin-top:-8px">' + h(p[1]) + "</p>" +
+      list + extra +
+      '<button class="btn" id="next">' + h(last ? t.finish : t.next) + "</button>" +
+      '<button class="back" id="back">' + h(t.back) + "</button>" +
+    "</section><footer>" + credits() + "</footer>";
+  app.querySelectorAll(".seg button[data-id]").forEach(function (b) {
+    b.onclick = function () {
+      var v = Number(b.dataset.v), id = b.dataset.id;
+      if (rate[id] === v) delete rate[id]; else rate[id] = v;
+      b.parentNode.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", rate[id] === Number(x.dataset.v)); });
+    };
+  });
+  app.querySelectorAll(".seg button[data-s]").forEach(function (b) {
+    b.onclick = function () {
+      season = season === Number(b.dataset.s) ? -1 : Number(b.dataset.s);
+      b.parentNode.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", season === Number(x.dataset.s)); });
+    };
+  });
+  var ta = document.getElementById("tip");
+  if (ta) ta.oninput = function () { tip = ta.value; };
+  var ts = document.getElementById("sug");
+  if (ts) ts.oninput = function () { sug = ts.value; };
+  document.getElementById("next").onclick = function () { if (last) result(); else { step++; page(); } };
+  document.getElementById("back").onclick = function () { if (step === 0) intro(); else { step--; page(); } };
+  window.scrollTo(0, 0);
+}
+
+/* Aus einer Auswahl einen Tagesplan bauen: Zonen in Fahrtrichtung, halbe Tage zu Tagen packen */
+function pack(list, free) {
+  var slots = [{ k: "arrive", h: 1, base: "Tokyo" }], lastZone = "tok", i;
+  ZONES.forEach(function (z) {
+    var its = list.filter(function (it) { return it.zone === z; });
+    if (!its.length) return;
+    if (z !== "tok") slots.push({ k: "travel", h: 1, base: its[0].base });
+    its.forEach(function (it) { slots.push({ k: "item", h: it.h, base: it.base, it: it }); });
+    lastZone = z;
+  });
+  if (lastZone !== "tok") slots.push({ k: "back", h: 1, base: "Tokyo" });
+  for (i = 0; i < free; i++) slots.push({ k: "free", h: 2, base: "Tokyo", n: i });
+  var days = [], cur = null;
+  function open() { cur = { parts: [], used: 0 }; days.push(cur); }
+  slots.forEach(function (s) {
+    if (!cur || cur.used >= 2) open();
+    if (s.h === 2 && cur.used === 1) {
+      cur.parts.push({ k: "filler", base: cur.parts[cur.parts.length - 1].base }); cur.used = 2; open();
+    }
+    cur.parts.push(s); cur.used += s.h;
+  });
+  if (cur.used >= 2) { open(); cur.parts.push({ k: "shop", base: "Tokyo" }); }
+  cur.parts.push({ k: "depart", base: "Tokyo" });
+  return days;
+}
+
+function plan() {
+  var chosen = [], over = [], maybe = [];
+  function tryAdd(it, bin) {
+    var test = chosen.concat([it]).sort(function (a, b) { return a.i - b.i; });
+    if (pack(test, 0).length <= DAYS) chosen = test; else bin.push(it);
+  }
+  var geo = ITEMS.filter(function (it) { return it.zone; });
+  /* reihum je Etappe, damit bei zu vielen Wünschen keine Region ganz herausfällt */
+  function fair(v, bin) {
+    var groups = [0, 1, 2, 3, 4].map(function (pg) { return geo.filter(function (it) { return it.page === pg && rate[it.id] === v; }); });
+    for (var r = 0; r < 8; r++) groups.forEach(function (g) { if (g[r]) tryAdd(g[r], bin); });
+    bin.sort(function (x, y) { return x.i - y.i; });
+  }
+  fair(2, over);
+  fair(1, maybe);
+  var days = null;
+  for (var f = Math.max(0, DAYS - pack(chosen, 0).length); f >= 0; f--) {
+    days = pack(chosen, f);
+    if (days.length <= DAYS) break;
+  }
+  return { days: days, chosen: chosen, over: over, maybe: maybe };
+}
+
+function label(p) {
+  var s = T[lang].slot;
+  if (p.k === "item") return p.it.e + " " + nm(p.it);
+  if (p.k === "travel") return s.travel + city(p.base);
+  if (p.k === "free") return s.free[p.n % s.free.length];
+  return s[p.k];
+}
+function dayBase(d) {
+  var out = [];
+  d.parts.forEach(function (p) { var c = city(p.base); if (out.indexOf(c) < 0) out.push(c); });
+  return out.join(" → ");
+}
+function stops(days) {
+  var out = [];
+  days.forEach(function (d) { d.parts.forEach(function (p) { var c = city(p.base); if (out[out.length - 1] !== c) out.push(c); }); });
+  return out;
+}
+function byRate(v) { return ITEMS.filter(function (it) { return rate[it.id] === v; }); }
+function names(list) { return list.map(nm).join(", "); }
+
+function summary(P) {
+  var t = T[lang], m = t.mail, L = [];
+  L.push("🗾 " + t.title + (guest ? " (" + guest + ")" : ""));
+  if (season >= 0) L.push(t.seasonR + ": " + t.seasons[season]);
+  if (tip.trim()) L.push(t.tipR + ": " + tip.trim());
+  L.push("");
+  [[2, m.must], [1, m.nice], [0, m.skip], [3, m.unk]].forEach(function (x) {
+    var l = byRate(x[0]); if (l.length) L.push(x[1] + ": " + names(l));
+  });
+  var none = ITEMS.filter(function (it) { return rate[it.id] === undefined; });
+  if (none.length) L.push(m.none + ": " + names(none));
+  if (sugList().length) L.push(m.sug + ": " + sugList().join(", "));
+  L.push("", m.route + ":");
+  P.days.forEach(function (d, i) {
+    L.push(t.day + " " + (i + 1) + " " + dayBase(d) + ": " + d.parts.map(function (p) { return label(p).replace(/^\S+\s/, ""); }).join(" + "));
+  });
+  if (P.over.length) L.push("", t.over + ": " + names(P.over));
+  return L.join("\n");
+}
+
+function result() {
+  var t = T[lang], P = plan();
+  var must = byRate(2).length, skip = byRate(0).length, any = P.chosen.length > 0;
+  var chips = stops(P.days).map(function (c) { return '<span class="tag">' + h(c) + "</span>"; }).join('<span class="arr">›</span>');
+  var days = P.days.map(function (d, i) {
+    return '<div class="day"><div class="d">' + h(t.day) + " " + (i + 1) + " · " + h(dayBase(d)) + "</div><ul>" +
+      d.parts.map(function (p) { return '<li class="' + (p.k === "item" ? "" : "soft") + '">' + h(label(p)) + "</li>"; }).join("") + "</ul></div>";
+  }).join("");
+  var ex = ITEMS.filter(function (it) { return !it.zone && rate[it.id] === 2; });
+  function box(title, list, text) {
+    if (!list.length) return "";
+    return '<div class="day note"><div class="d">' + h(title) + "</div><ul>" +
+      list.map(function (it) { return "<li>" + it.e + " " + h(nm(it)) + "</li>"; }).join("") + "</ul>" +
+      (text ? '<p class="muted" style="margin:8px 0 0">' + h(text) + "</p>" : "") + "</div>";
+  }
+  app.innerHTML =
+    '<section class="card">' +
+      art("japan", "pop") +
+      '<p class="center epi" style="margin-top:14px">' + h(t.by(guest)) + "</p>" +
+      '<h1 class="center title" style="margin-top:2px">' + h(t.resTitle) + "</h1>" +
+      '<div class="chips">' + chips + "</div>" +
+      "<p>" + h(t.verdict(must, skip, any)) + "</p>" +
+      days +
+      box(t.extras, ex) +
+      box(t.over, P.over, t.overText) +
+      box(t.maybe, P.maybe) +
+      box(t.unk, byRate(3), t.unkText) +
+      (sugList().length ? '<div class="day note"><div class="d">' + h(t.sugR) + "</div><ul>" +
+        sugList().map(function (x) { return "<li>📍 " + h(x) + "</li>"; }).join("") + "</ul></div>" : "") +
+      (KUMPEL ? "" : geisha()) +
+      '<div class="decree"><div class="t">📜 ' + h(t.decree) + "</div><div>" + h(t.decreeText) + "</div></div>" +
+      '<button class="btn" id="share">' + h(t.share) + "</button>" +
+      '<button class="btn ghost" id="share2">' + h(t.share2) + "</button>" +
+      '<button class="btn ghost" id="again">' + h(t.again) + "</button>" +
+      '<a class="btn ghost" href="verlauf.html?l=' + lang + '">' + h({ de: "🧭 Flos Reise verfolgen", en: "🧭 Follow Flo's trip", es: "🧭 Seguir el viaje de Flo" }[lang]) + "</a>" +
+      '<a class="btn ghost" href="' + (KUMPEL ? "japan.html" : "./") + "?l=" + lang + (guest ? "&n=" + encodeURIComponent(guest) : "") + '">' + h(t.other) + "</a>" +
+    "</section>" +
+    "<footer>" + h(t.foot) + credits() + "</footer>";
+
+  var text = summary(P);
+  document.getElementById("share").onclick = function () {
+    location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("🗾 " + t.title) + "&body=" + encodeURIComponent(text);
+  };
+  document.getElementById("share2").onclick = function () {
+    var b = this;
+    function done() { b.textContent = t.copied; setTimeout(function () { b.textContent = t.share2; }, 1800); }
+    if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () {}); return; }
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    ta.remove();
+  };
+  document.getElementById("again").onclick = function () { step = 0; page(); };
+  confetti();
+  window.scrollTo(0, 0);
+}
+
+function confetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var set = ["#d99a1e", "#ffe08a", "#7d9a58", "#f08a3c", "#b7cf8a", "#e2506c"];
+  for (var i = 0; i < 34; i++) {
+    var s = document.createElement("span");
+    s.className = "confetti";
+    s.style.background = set[i % set.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDuration = 2.2 + Math.random() * 2.4 + "s";
+    s.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.appendChild(s);
+    (function (n) { setTimeout(function () { n.remove(); }, 5800); })(s);
+  }
+}
+
+(function stars() {
+  var box = document.getElementById("stars");
+  for (var i = 0; i < 22; i++) {
+    var s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 70 + "%";
+    s.style.animationDelay = Math.random() * 4 + "s";
+    box.appendChild(s);
+  }
+})();
+
+setLang(lang);
+intro();
+</script>
+</body>
+</html>

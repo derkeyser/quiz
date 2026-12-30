@@ -1,0 +1,756 @@
+{
+ "title": {
+  "de": "Mission Japan: die Reise",
+  "en": "Mission Japan: the trip",
+  "es": "Misión Japón: el viaje"
+ },
+ "traveller": "Flo",
+ "published": true,
+ "start": "2026-12-30",
+ "places": {
+  "tokyo": {
+   "lat": 35.681,
+   "lon": 139.767,
+   "name": {
+    "en": "Tokyo",
+    "es": "Tokio",
+    "de": "Tokio"
+   }
+  },
+  "hakone": {
+   "lat": 35.233,
+   "lon": 139.107,
+   "name": {
+    "en": "Hakone",
+    "es": "Hakone",
+    "de": "Hakone"
+   }
+  },
+  "takayama": {
+   "lat": 36.146,
+   "lon": 137.252,
+   "name": {
+    "en": "Takayama",
+    "es": "Takayama",
+    "de": "Takayama"
+   }
+  },
+  "shirakawa": {
+   "lat": 36.258,
+   "lon": 136.906,
+   "name": {
+    "en": "Shirakawa-gō",
+    "es": "Shirakawa-gō",
+    "de": "Shirakawa-gō"
+   }
+  },
+  "kanazawa": {
+   "lat": 36.561,
+   "lon": 136.656,
+   "name": {
+    "en": "Kanazawa",
+    "es": "Kanazawa",
+    "de": "Kanazawa"
+   }
+  },
+  "kyoto": {
+   "lat": 35.011,
+   "lon": 135.768,
+   "name": {
+    "en": "Kyoto",
+    "es": "Kioto",
+    "de": "Kyoto"
+   }
+  },
+  "nara": {
+   "lat": 34.685,
+   "lon": 135.805,
+   "name": {
+    "en": "Nara",
+    "es": "Nara",
+    "de": "Nara"
+   }
+  },
+  "himeji": {
+   "lat": 34.839,
+   "lon": 134.694,
+   "name": {
+    "en": "Himeji",
+    "es": "Himeji",
+    "de": "Himeji"
+   }
+  },
+  "hiroshima": {
+   "lat": 34.385,
+   "lon": 132.455,
+   "name": {
+    "en": "Hiroshima",
+    "es": "Hiroshima",
+    "de": "Hiroshima"
+   }
+  },
+  "miyajima": {
+   "lat": 34.296,
+   "lon": 132.32,
+   "name": {
+    "en": "Miyajima",
+    "es": "Miyajima",
+    "de": "Miyajima"
+   }
+  },
+  "osaka": {
+   "lat": 34.669,
+   "lon": 135.501,
+   "name": {
+    "en": "Osaka",
+    "es": "Osaka",
+    "de": "Osaka"
+   }
+  }
+ },
+ "items": {
+  "shibuya": {
+   "e": "🌃",
+   "name": {
+    "en": "Shibuya Crossing & Shinjuku by night",
+    "es": "Cruce de Shibuya y Shinjuku de noche",
+    "de": "Shibuya-Kreuzung und Shinjuku bei Nacht"
+   },
+   "img": "img/shibuya.jpg",
+   "credit": "David Kernan, CC BY 4.0"
+  },
+  "asakusa": {
+   "e": "🏮",
+   "name": {
+    "en": "Sensō-ji & Asakusa",
+    "es": "Sensō-ji & Asakusa",
+    "de": "Sensō-ji & Asakusa"
+   },
+   "img": "img/asakusa.jpg",
+   "credit": "Akonnchiroll, CC0"
+  },
+  "teamlab": {
+   "e": "✨",
+   "name": {
+    "en": "teamLab",
+    "es": "teamLab",
+    "de": "teamLab"
+   },
+   "img": "img/teamlab.jpg",
+   "credit": "Sasa0403, CC BY-SA 4.0"
+  },
+  "tsukiji": {
+   "e": "🍣",
+   "name": {
+    "en": "Sushi breakfast at Tsukiji market",
+    "es": "Desayuno de sushi en el mercado de Tsukiji",
+    "de": "Sushi-Frühstück am Tsukiji-Markt"
+   },
+   "img": "img/tsukiji.jpg",
+   "credit": "Cheng-en Cheng, CC BY-SA 2.0"
+  },
+  "akiba": {
+   "e": "🎮",
+   "name": {
+    "en": "Akihabara",
+    "es": "Akihabara",
+    "de": "Akihabara"
+   },
+   "img": "img/akiba.jpg",
+   "credit": "Phineyes, CC0"
+  },
+  "harajuku": {
+   "e": "🎀",
+   "name": {
+    "en": "Harajuku & Meiji Shrine",
+    "es": "Harajuku y el santuario Meiji",
+    "de": "Harajuku und Meiji-Schrein"
+   },
+   "img": "img/harajuku.jpg",
+   "credit": "Akonnchiroll, CC BY-SA 4.0"
+  },
+  "ghibli": {
+   "e": "🌱",
+   "name": {
+    "en": "Ghibli Museum",
+    "es": "Museo Ghibli",
+    "de": "Ghibli-Museum"
+   },
+   "img": "img/ghibli.jpg",
+   "credit": "Fotointheworld, CC BY 4.0"
+  },
+  "nikko": {
+   "e": "🐒",
+   "name": {
+    "en": "Nikkō",
+    "es": "Nikkō",
+    "de": "Nikkō"
+   },
+   "img": "img/nikko.jpg",
+   "credit": "663highland, CC BY-SA 4.0"
+  },
+  "kamakura": {
+   "e": "🗿",
+   "name": {
+    "en": "Kamakura",
+    "es": "Kamakura",
+    "de": "Kamakura"
+   },
+   "img": "img/kamakura.jpg",
+   "credit": "ProtoplasmaKid, CC BY 4.0"
+  },
+  "fuji": {
+   "e": "🗻",
+   "name": {
+    "en": "Hakone & Mount Fuji",
+    "es": "Hakone y el monte Fuji",
+    "de": "Hakone und der Fuji"
+   },
+   "img": "img/fuji.jpg",
+   "credit": "663highland, CC BY-SA 4.0"
+  },
+  "matsumoto": {
+   "e": "🏯",
+   "name": {
+    "en": "Matsumoto Castle",
+    "es": "Castillo de Matsumoto",
+    "de": "Burg Matsumoto"
+   },
+   "img": "img/matsumoto.jpg",
+   "credit": "Lightning toothed whale (稲妻ノ歯鯨), CC BY-SA 4.0"
+  },
+  "monkeys": {
+   "e": "🐵",
+   "name": {
+    "en": "Snow monkeys of Jigokudani",
+    "es": "Monos de nieve de Jigokudani",
+    "de": "Schneeaffen von Jigokudani"
+   },
+   "img": "img/monkeys.jpg",
+   "credit": "Rocktendo & Adam Gman, CC BY-SA 4.0"
+  },
+  "takayama": {
+   "e": "🏘️",
+   "name": {
+    "en": "Takayama",
+    "es": "Takayama",
+    "de": "Takayama"
+   },
+   "img": "img/takayama.jpg",
+   "credit": "Raita Futo from Tokyo, Japan, CC BY 2.0"
+  },
+  "shirakawa": {
+   "e": "🛖",
+   "name": {
+    "en": "Shirakawa-gō",
+    "es": "Shirakawa-gō",
+    "de": "Shirakawa-gō"
+   },
+   "img": "img/shirakawa.jpg",
+   "credit": "663highland, CC BY 2.5"
+  },
+  "kanazawa": {
+   "e": "🍃",
+   "name": {
+    "en": "Kanazawa",
+    "es": "Kanazawa",
+    "de": "Kanazawa"
+   },
+   "img": "img/kanazawa.jpg",
+   "credit": "Japanexperterna.se, CC BY-SA 3.0"
+  },
+  "inari": {
+   "e": "⛩️",
+   "name": {
+    "en": "Fushimi Inari",
+    "es": "Fushimi Inari",
+    "de": "Fushimi Inari"
+   },
+   "img": "img/inari.jpg",
+   "credit": "Basile Morin, CC BY-SA 4.0"
+  },
+  "kinkaku": {
+   "e": "🌟",
+   "name": {
+    "en": "Kinkaku-ji, the Golden Pavilion",
+    "es": "Kinkaku-ji, el Pabellón Dorado",
+    "de": "Kinkaku-ji, der Goldene Pavillon"
+   },
+   "img": "img/kinkaku.jpg",
+   "credit": "Nacaru, CC BY-SA 4.0"
+  },
+  "arashiyama": {
+   "e": "🎋",
+   "name": {
+    "en": "Arashiyama bamboo grove",
+    "es": "Bosque de bambú de Arashiyama",
+    "de": "Bambuswald von Arashiyama"
+   },
+   "img": "img/arashiyama.jpg",
+   "credit": "Naokijp, CC BY-SA 4.0"
+  },
+  "gion": {
+   "e": "🌆",
+   "name": {
+    "en": "Gion & Kiyomizu-dera at dusk",
+    "es": "Gion y Kiyomizu-dera al atardecer",
+    "de": "Gion und Kiyomizu-dera in der Dämmerung"
+   },
+   "img": "img/gion.jpg",
+   "credit": "Jordy Meow, CC BY-SA 3.0"
+  },
+  "tea": {
+   "e": "🍵",
+   "name": {
+    "en": "Tea ceremony",
+    "es": "Ceremonia del té",
+    "de": "Teezeremonie"
+   },
+   "img": "img/tea.jpg",
+   "credit": "Ermell, CC BY-SA 4.0"
+  },
+  "nara": {
+   "e": "🦌",
+   "name": {
+    "en": "Nara",
+    "es": "Nara",
+    "de": "Nara"
+   },
+   "img": "img/nara.jpg",
+   "credit": "Feri88, CC BY 3.0"
+  },
+  "koya": {
+   "e": "🧘",
+   "name": {
+    "en": "Temple stay on Mount Kōya",
+    "es": "Noche en un templo del monte Kōya",
+    "de": "Tempelübernachtung auf dem Kōya-san"
+   },
+   "img": "img/koya.jpg",
+   "credit": "663highland, CC BY 2.5"
+  },
+  "dotonbori": {
+   "e": "🐙",
+   "name": {
+    "en": "Dōtonbori street food",
+    "es": "Comida callejera en Dōtonbori",
+    "de": "Streetfood in Dōtonbori"
+   },
+   "img": "img/dotonbori.jpg",
+   "credit": "Type specimen, CC BY-SA 3.0"
+  },
+  "usj": {
+   "e": "🍄",
+   "name": {
+    "en": "Super Nintendo World",
+    "es": "Super Nintendo World",
+    "de": "Super Nintendo World"
+   },
+   "img": "img/usj.jpg",
+   "credit": "Japanexperterna.se, CC BY-SA 2.0"
+  },
+  "osakajo": {
+   "e": "🏯",
+   "name": {
+    "en": "Osaka Castle",
+    "es": "Castillo de Osaka",
+    "de": "Burg Osaka"
+   },
+   "img": "img/osakajo.jpg",
+   "credit": "663highland, CC BY 2.5"
+  },
+  "himeji": {
+   "e": "🏯",
+   "name": {
+    "en": "Himeji Castle",
+    "es": "Castillo de Himeji",
+    "de": "Burg Himeji"
+   },
+   "img": "img/himeji.jpg",
+   "credit": "Nikos Kitsakis, CC BY-SA 4.0"
+  },
+  "naoshima": {
+   "e": "🎨",
+   "name": {
+    "en": "Naoshima art island",
+    "es": "Naoshima, la isla del arte",
+    "de": "Kunstinsel Naoshima"
+   },
+   "img": "img/naoshima.jpg",
+   "credit": "Japanexperterna.se, CC BY-SA 3.0"
+  },
+  "hiroshima": {
+   "e": "🕊️",
+   "name": {
+    "en": "Hiroshima Peace Park",
+    "es": "Parque de la Paz de Hiroshima",
+    "de": "Friedenspark Hiroshima"
+   },
+   "img": "img/hiroshima.jpg",
+   "credit": "Oilstreet, CC BY 2.5"
+  },
+  "miyajima": {
+   "e": "⛩️",
+   "name": {
+    "en": "Miyajima",
+    "es": "Miyajima",
+    "de": "Miyajima"
+   },
+   "img": "img/miyajima.jpg",
+   "credit": "redlegsfan21, CC BY-SA 2.0"
+  },
+  "karaoke": {
+   "e": "🎤",
+   "name": {
+    "en": "Karaoke",
+    "es": "Karaoke",
+    "de": "Karaoke"
+   },
+   "img": "img/karaoke.jpg",
+   "credit": "Orataw, CC BY-SA 3.0"
+  },
+  "onsen": {
+   "e": "♨️",
+   "name": {
+    "en": "A night in a ryokan with onsen",
+    "es": "Una noche en un ryokan con onsen",
+    "de": "Eine Nacht im Ryokan mit Onsen"
+   },
+   "img": "img/onsen.jpg",
+   "credit": "663highland, CC BY 2.5"
+  },
+  "ramen": {
+   "e": "🍜",
+   "name": {
+    "en": "A serious ramen crawl",
+    "es": "Ruta seria de ramen",
+    "de": "Ernsthafte Ramen-Tour"
+   },
+   "img": "img/ramen.jpg",
+   "credit": "Quercus acuta, CC BY-SA 4.0"
+  },
+  "konbini": {
+   "e": "🍙",
+   "name": {
+    "en": "Konbini breakfast",
+    "es": "Desayuno de konbini",
+    "de": "Konbini-Frühstück"
+   },
+   "img": "img/konbini.jpg",
+   "credit": "脇山航, CC BY-SA 4.0"
+  },
+  "purikura": {
+   "e": "📸",
+   "name": {
+    "en": "Purikura",
+    "es": "Purikura",
+    "de": "Purikura"
+   },
+   "img": "img/purikura.jpg",
+   "credit": "Brian Adler, Public domain"
+  },
+  "yukata": {
+   "e": "👘",
+   "name": {
+    "en": "Wearing a yukata in Kyoto",
+    "es": "Pasear en yukata por Kioto",
+    "de": "Im Yukata durch Kyoto"
+   },
+   "img": "img/yukata.jpg",
+   "credit": "Basile Morin, CC BY-SA 4.0"
+  }
+ },
+ "days": [
+  {
+   "route": [
+    "tokyo"
+   ],
+   "legs": [],
+   "items": [
+    "shibuya"
+   ],
+   "also": [
+    {
+     "de": "🛬 Ankunft, Jetlag, erste Ramen",
+     "en": "🛬 Arrival, jet lag, first ramen",
+     "es": "🛬 Llegada, jet lag y primer ramen"
+    }
+   ],
+   "released": true,
+   "note": "Im Nachklapp zu jedem Reisetag kann man dann verschlüsselt oder unverschlüsselt für Reise-Quizz-Teilnehmer hier posten.",
+   "photos": []
+  },
+  {
+   "route": [
+    "tokyo"
+   ],
+   "legs": [],
+   "items": [
+    "tsukiji",
+    "asakusa",
+    "akiba",
+    "purikura"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "tokyo"
+   ],
+   "legs": [],
+   "items": [
+    "konbini",
+    "harajuku",
+    "teamlab",
+    "karaoke"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "tokyo",
+    "hakone"
+   ],
+   "legs": [
+    {
+     "to": "hakone",
+     "mode": "train",
+     "min": 90
+    }
+   ],
+   "items": [
+    "fuji",
+    "onsen"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "hakone",
+    "takayama"
+   ],
+   "legs": [
+    {
+     "to": "takayama",
+     "mode": "train",
+     "min": 270
+    }
+   ],
+   "items": [
+    "takayama"
+   ],
+   "also": [
+    {
+     "de": "🏮 Abends durch die Altstadt",
+     "en": "🏮 Evening stroll through the old town",
+     "es": "🏮 Paseo nocturno por el casco antiguo"
+    }
+   ],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "takayama",
+    "shirakawa",
+    "kanazawa"
+   ],
+   "legs": [
+    {
+     "to": "shirakawa",
+     "mode": "bus",
+     "min": 50
+    },
+    {
+     "to": "kanazawa",
+     "mode": "bus",
+     "min": 75
+    }
+   ],
+   "items": [
+    "shirakawa"
+   ],
+   "also": [
+    {
+     "de": "🌅 Morgenmarkt in Takayama",
+     "en": "🌅 Morning market in Takayama",
+     "es": "🌅 Mercado matutino de Takayama"
+    }
+   ],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "kanazawa",
+    "kyoto"
+   ],
+   "legs": [
+    {
+     "to": "kyoto",
+     "mode": "train",
+     "min": 135
+    }
+   ],
+   "items": [
+    "kanazawa",
+    "gion"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "kyoto"
+   ],
+   "legs": [],
+   "items": [
+    "inari",
+    "kinkaku",
+    "tea",
+    "yukata"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "kyoto",
+    "nara",
+    "kyoto"
+   ],
+   "legs": [
+    {
+     "to": "nara",
+     "mode": "train",
+     "min": 45
+    },
+    {
+     "to": "kyoto",
+     "mode": "train",
+     "min": 45
+    }
+   ],
+   "items": [
+    "arashiyama",
+    "nara"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "kyoto",
+    "himeji",
+    "hiroshima"
+   ],
+   "legs": [
+    {
+     "to": "himeji",
+     "mode": "train",
+     "min": 45
+    },
+    {
+     "to": "hiroshima",
+     "mode": "train",
+     "min": 60
+    }
+   ],
+   "items": [
+    "himeji",
+    "hiroshima"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "hiroshima",
+    "miyajima",
+    "osaka"
+   ],
+   "legs": [
+    {
+     "to": "miyajima",
+     "mode": "ferry",
+     "min": 60
+    },
+    {
+     "to": "osaka",
+     "mode": "train",
+     "min": 150
+    }
+   ],
+   "items": [
+    "miyajima",
+    "dotonbori"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "osaka",
+    "tokyo"
+   ],
+   "legs": [
+    {
+     "to": "tokyo",
+     "mode": "train",
+     "min": 150
+    }
+   ],
+   "items": [
+    "osakajo",
+    "ramen"
+   ],
+   "also": [],
+   "released": true,
+   "note": "",
+   "photos": []
+  },
+  {
+   "route": [
+    "tokyo"
+   ],
+   "legs": [],
+   "items": [],
+   "also": [
+    {
+     "de": "🛍️ Letzte Souvenirs",
+     "en": "🛍️ Last souvenirs",
+     "es": "🛍️ Últimos recuerdos"
+    },
+    {
+     "de": "🛫 Abflug mit Übergepäck",
+     "en": "🛫 Flight home with excess baggage",
+     "es": "🛫 Vuelo de vuelta con exceso de equipaje"
+    }
+   ],
+   "released": true,
+   "note": "",
+   "photos": []
+  }
+ ]
+}
